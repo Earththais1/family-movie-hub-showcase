@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Family Movie Hub — Portfolio Case Study</title>
   <meta name="description" content="Private, ad-free, cross-platform family streaming hub built with React/TS PWA, Cloudflare Workers, Backblaze B2 Private Proxy, Supabase, and Kotlin Android TV (Media3)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #080a0f;
@@ -27,7 +30,7 @@
       --radius-sm: 10px;
       --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
       --max-w: 1180px;
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", "Kanit", "Helvetica Neue", Arial, sans-serif;
+      --font: "IBM Plex Sans Thai", "Inter", system-ui, -apple-system, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
@@ -35,12 +38,13 @@
     html { scroll-behavior: smooth; }
     body {
       font-family: var(--font);
+      font-size: 16px;
       background:
         radial-gradient(1200px 600px at 80% -10%, rgba(229, 9, 20, 0.13), transparent 60%),
         radial-gradient(900px 500px at 10% 10%, rgba(56, 189, 248, 0.07), transparent 60%),
         var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -513,8 +517,9 @@
           <span class="pill">GitHub Actions CI</span>
         </div>
         <div class="hero-actions">
-          <a href="#demo-video" class="btn btn-primary" data-i18n="hero_cta_demo"></a>
+          <a href="./demo.html" class="btn btn-primary" data-i18n="hero_cta_interactive"></a>
           <a href="#architecture" class="btn btn-ghost" data-i18n="hero_cta_arch"></a>
+          <a href="#demo-video" class="btn btn-ghost" data-i18n="hero_cta_demo"></a>
         </div>
       </div>
 
@@ -589,6 +594,7 @@
           <h2 data-i18n="shots_heading"></h2>
           <p data-i18n-html="shots_sub"></p>
         </div>
+        <a href="./demo.html" class="btn btn-primary" data-i18n="hero_cta_interactive"></a>
       </div>
       <div class="shots-grid">
         <div class="shot-slot">
@@ -913,26 +919,27 @@
         nav_arch: 'สถาปัตยกรรม',
         nav_eng: 'โจทย์เทคนิค',
         nav_free: 'Free Tier',
-        hero_kicker: 'กรณีศึกษา Portfolio · Full-Stack & Android TV',
-        hero_title: 'แพลตฟอร์มสตรีมมิงส่วนตัวไร้โฆษณาบนโครงสร้าง Zero-Cost & Android TV',
-        hero_lead: 'ศูนย์รวมหนังและซีรีส์สำหรับครอบครัวที่ใช้งานง่ายทั้งบน iPad, มือถือ และกล่อง Android TV 9/14 ออกแบบด้วย React/TypeScript PWA, Cloudflare Workers (Private B2 Signed Proxy), Supabase RLS และ Kotlin Media3 ExoPlayer — โดยคุมต้นทุนให้อยู่ใน Free Tier ทั้งหมด',
+        hero_kicker: 'Portfolio Case Study · Full-Stack & Android TV',
+        hero_title: 'แอปดูหนังส่วนตัวสำหรับครอบครัว ใช้ได้ทั้งมือถือ ไอแพด และ Android TV โดยไม่มีค่าเช่ารายเดือน',
+        hero_lead: 'ตั้งใจทำไว้ให้คนที่บ้านเปิดดูหนังและซีรีส์ได้ง่ายๆ ไม่มีโฆษณากวนใจ กดดูต่อจากตอนที่ค้างไว้ได้ทันทีข้ามอุปกรณ์ พัฒนาเป็นเว็บ PWA (React/TypeScript) คู่กับแอป Android TV (Kotlin + Media3) โดยคุมทุกอย่างให้อยู่ใน Free Tier ทั้งหมด',
+        hero_cta_interactive: 'ลองกดเล่นหน้าแอปจำลอง (Interactive Demo) →',
         hero_cta_demo: '▶ ดูช่องคลิปเดโม',
         hero_cta_arch: 'ดูสถาปัตยกรรมระบบ',
         stat1_val: '2 แพลตฟอร์ม',
-        stat1_label: 'Web PWA + Native Android TV APK',
-        stat2_label: 'ออกแบบให้รันบน Free Tier ทั้งหมด',
-        stat3_label: 'B2 Auth Cache / อายุลิงก์ Signed URL',
-        stat4_label: 'APK เดียวรองรับกล่อง Android 9 & 14',
-        feat_heading: 'ฟีเจอร์เด่นของระบบ',
-        feat_sub: 'ออกแบบให้ผู้ใหญ่ในบ้านใช้งานได้ทันทีผ่านทัชสกรีนหรือรีโมต D-Pad โดยไม่ยุ่งยาก',
-        f1_title: 'Unified Streaming UX',
-        f1_desc: 'ธีมมืดสบายตา มีแถวดูต่อ (Continue Watching), ป้ายพากย์ไทย/ซับไทย, ตารางเลือกตอน และทางลัดเปิดแอปถูกลิขสิทธิ์',
-        f2_title: 'Dual Playback Engines',
-        f2_desc: 'รองรับทั้ง .mp4 / .m3u8 (HLS) ผ่าน hls.js และ Media3 ExoPlayer รวมถึง YouTube fallback ที่ล็อกโฟกัสสำหรับทีวี',
-        f3_title: 'Cross-Device Resume Sync',
-        f3_desc: 'ซิงก์ตำแหน่งการดูข้ามมือถือ คอม และทีวีอัตโนมัติ พร้อมขยับไปตอนถัดไปเมื่อดูจบ ≥ 95%',
-        f4_title: 'Role-Gated Admin Console',
-        f4_desc: 'หน้า /admin เฉพาะสิทธิ์ admin สำหรับจัดการข้อมูล เลือกไฟล์จาก B2 ผ่าน Proxy และส่งออก Backup JSON',
+        stat1_label: 'เว็บ PWA + แอป Android TV (APK)',
+        stat2_label: 'คุมค่าใช้จ่ายให้อยู่ใน Free Tier ทั้งหมด',
+        stat3_label: 'แคชสิทธิ์ B2 / อายุลิงก์วิดีโอชั่วคราว',
+        stat4_label: 'APK เดียวใช้ได้ทั้งกล่อง Android 9 และ 14',
+        feat_heading: 'จุดเด่นของแอป',
+        feat_sub: 'เน้นให้คนในบ้านใช้งานจริงได้ทันที ทั้งแตะหน้าจอ iPad หรือกดรีโมต D-Pad บนทีวี',
+        f1_title: 'หน้าตาใช้ง่าย สบายตา',
+        f1_desc: 'ธีมมืดสไตล์แอปสตรีมมิง มีแถวดูต่อจากตอนที่ค้าง ป้ายพากย์ไทย/ซับไทย และปุ่มลัดเปิดแอปถูกลิขสิทธิ์',
+        f2_title: 'รองรับวิดีโอหลายรูปแบบ',
+        f2_desc: 'เล่นไฟล์ .mp4 และ HLS (.m3u8) ผ่าน hls.js / Media3 ExoPlayer รวมถึงฝัง YouTube แบบล็อกไม่ให้แย่งโฟกัสรีโมตทีวี',
+        f3_title: 'ดูต่อข้ามเครื่องได้ทันที',
+        f3_desc: 'หยุดดูจากมือถือแล้วไปเปิดต่อบนทีวีได้ตรงวินาทีเดิม และขยับไปตอนถัดไปให้อัตโนมัติเมื่อดูจบ ≥ 95%',
+        f4_title: 'หน้าจัดการคลังส่วนตัว (/admin)',
+        f4_desc: 'ล็อกสิทธิ์เฉพาะ admin เพื่อเพิ่มเรื่อง จัดการตอน เลือกไฟล์จาก B2 ผ่าน Proxy และโหลดไฟล์สำรอง JSON ได้',
         preview_heading: 'ตัวอย่าง UI แคตตาล็อก (ข้อมูลจำลองทั้งหมด)',
         preview_sub: 'คลิกที่การ์ดเรื่องสมมติเพื่อดูหน้าเลือกตอนและสถานะดูต่อ — ไม่มีการเรียก API หรือรูปหนังจริงที่มีลิขสิทธิ์',
         filter_all: 'ทั้งหมด',
@@ -1016,6 +1023,7 @@
         hero_kicker: 'Full-Stack & Android TV Portfolio Case Study',
         hero_title: 'Private Streaming Hub Built for Zero Cost & Living-Room TV',
         hero_lead: 'An ad-free family media catalog and launcher spanning iPad, mobile web, desktop PWA, and Android TV 9/14 boxes — engineered with React/TypeScript, Cloudflare Workers (Private B2 Signed Proxy), Supabase RLS, and Kotlin Media3 ExoPlayer within Free Tier limits.',
+        hero_cta_interactive: 'Try Interactive App Demo →',
         hero_cta_demo: '▶ Demo Video Slot',
         hero_cta_arch: 'Explore Architecture',
         stat1_val: '2 Platforms',
