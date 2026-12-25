@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -40,12 +40,20 @@
         radial-gradient(900px 500px at 10% 10%, rgba(56, 189, 248, 0.07), transparent 60%),
         var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
 
     a { color: inherit; text-decoration: none; }
     img, svg { display: block; max-width: 100%; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.09);
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
 
     .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
 
@@ -54,16 +62,17 @@
       position: sticky; top: 0; z-index: 50;
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      background: rgba(8, 10, 15, 0.82);
+      background: rgba(8, 10, 15, 0.85);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
       display: flex; align-items: center; justify-content: space-between;
-      height: 64px; gap: 16px;
+      height: 64px; gap: 14px;
     }
     .brand {
       display: flex; align-items: center; gap: 10px;
       font-weight: 800; letter-spacing: -0.02em; font-size: 1.05rem;
+      flex-shrink: 0;
     }
     .brand-mark {
       width: 30px; height: 30px; border-radius: 8px;
@@ -73,38 +82,66 @@
       font-size: 0.9rem; font-weight: 900;
     }
     .nav-links {
-      display: flex; align-items: center; gap: 22px;
-      font-size: 0.9rem; color: var(--text-muted);
+      display: flex; align-items: center; gap: 20px;
+      font-size: 0.88rem; color: var(--text-muted);
     }
     .nav-links a:hover { color: var(--text); }
+    .nav-right {
+      display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+    }
     .badge-mock {
-      font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
       padding: 4px 10px; border-radius: 999px;
       background: rgba(251, 191, 36, 0.12);
       border: 1px solid rgba(251, 191, 36, 0.35);
       color: var(--amber);
       white-space: nowrap;
     }
+    .lang-toggle {
+      display: inline-flex; align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .lang-btn:hover { color: var(--text); }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 2px 10px var(--accent-glow);
+    }
 
     /* Hero */
-    .hero {
-      padding: 64px 0 40px;
-    }
+    .hero { padding: 36px 0 32px; }
     .hero-card {
       position: relative; overflow: hidden;
       border-radius: 22px;
       border: 1px solid var(--border-strong);
       background:
-        linear-gradient(90deg, rgba(8, 10, 15, 0.96) 0%, rgba(12, 16, 26, 0.86) 52%, rgba(12, 16, 26, 0.38) 100%),
+        linear-gradient(90deg, rgba(8, 10, 15, 0.96) 0%, rgba(12, 16, 26, 0.87) 54%, rgba(12, 16, 26, 0.38) 100%),
         radial-gradient(circle at 78% 40%, rgba(229, 9, 20, 0.38), transparent 45%),
         radial-gradient(circle at 65% 75%, rgba(56, 189, 248, 0.22), transparent 45%),
         linear-gradient(135deg, #101420 0%, #1a1220 55%, #0c1220 100%);
-      padding: 56px 48px;
+      padding: 52px 46px;
       box-shadow: var(--shadow);
     }
     .hero-kicker {
       display: inline-flex; align-items: center; gap: 8px;
-      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
       color: #ff6b72; margin-bottom: 14px;
     }
     .hero-kicker::before {
@@ -112,18 +149,15 @@
       box-shadow: 0 0 10px var(--accent);
     }
     .hero h1 {
-      font-size: clamp(2rem, 4.2vw, 3.25rem);
-      line-height: 1.12; letter-spacing: -0.03em; font-weight: 800;
-      max-width: 720px; margin-bottom: 14px;
+      font-size: clamp(1.9rem, 4vw, 3.1rem);
+      line-height: 1.18; letter-spacing: -0.025em; font-weight: 800;
+      max-width: 760px; margin-bottom: 16px;
     }
-    .hero-th {
-      font-size: 1rem; color: #d5dce7; max-width: 680px; margin-bottom: 12px;
-    }
-    .hero-sub {
-      font-size: 1rem; color: var(--text-muted); max-width: 660px; margin-bottom: 26px;
+    .hero-lead {
+      font-size: 1.02rem; color: #dbe2ee; max-width: 700px; margin-bottom: 24px;
     }
     .hero-meta {
-      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px;
+      display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 28px;
     }
     .pill {
       font-size: 0.78rem; font-weight: 600; color: #d9e0ec;
@@ -159,19 +193,32 @@
       border-radius: var(--radius-sm);
       padding: 16px 18px;
     }
-    .stat-value { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
+    .stat-value { font-size: 1.32rem; font-weight: 800; letter-spacing: -0.02em; }
     .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
 
     /* Sections */
-    section { padding: 56px 0 0; }
+    section { padding: 54px 0 0; }
     .section-head {
       display: flex; align-items: flex-end; justify-content: space-between;
       gap: 16px; margin-bottom: 22px; flex-wrap: wrap;
     }
     .section-head h2 {
-      font-size: 1.55rem; font-weight: 800; letter-spacing: -0.02em;
+      font-size: 1.52rem; font-weight: 800; letter-spacing: -0.02em;
     }
-    .section-head p { color: var(--text-muted); font-size: 0.92rem; max-width: 620px; }
+    .section-head p { color: var(--text-muted); font-size: 0.92rem; max-width: 650px; margin-top: 4px; }
+
+    /* Features strip */
+    .features-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+    }
+    .feature-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+    }
+    .feature-card h3 { font-size: 0.96rem; margin-bottom: 6px; }
+    .feature-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.55; }
 
     /* Filter tabs */
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -179,11 +226,10 @@
       padding: 7px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
       background: var(--bg-elevated); color: var(--text-muted);
       border: 1px solid var(--border); cursor: pointer; transition: 0.15s ease;
+      font-family: var(--font);
     }
     .tab:hover { color: var(--text); border-color: var(--border-strong); }
-    .tab.active {
-      background: var(--text); color: #080a0f; border-color: var(--text);
-    }
+    .tab.active { background: var(--text); color: #080a0f; border-color: var(--text); }
 
     /* Mock Catalog Grid */
     .catalog-grid {
@@ -194,7 +240,7 @@
       background: var(--bg-card); border: 1px solid var(--border);
       border-radius: var(--radius); overflow: hidden; cursor: pointer;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-      text-align: left; color: inherit;
+      text-align: left; color: inherit; font-family: var(--font);
     }
     .poster-card:hover {
       transform: translateY(-4px);
@@ -205,28 +251,22 @@
       position: relative; aspect-ratio: 2 / 3; overflow: hidden;
       display: flex; align-items: flex-end; padding: 14px;
     }
-    .poster-art svg {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-    }
+    .poster-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
     .poster-tag {
       position: relative; z-index: 2;
-      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.03em;
       padding: 3px 8px; border-radius: 6px;
-      background: rgba(8, 10, 15, 0.72); border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(8, 10, 15, 0.76); border: 1px solid rgba(255, 255, 255, 0.18);
       backdrop-filter: blur(6px);
     }
-    .progress-track {
-      height: 3px; background: rgba(255, 255, 255, 0.14); width: 100%;
-    }
+    .progress-track { height: 3px; background: rgba(255, 255, 255, 0.14); width: 100%; }
     .progress-fill { height: 100%; background: var(--accent); }
     .poster-info { padding: 12px 13px 14px; }
     .poster-title { font-size: 0.92rem; font-weight: 700; line-height: 1.3; }
     .poster-meta { font-size: 0.76rem; color: var(--text-muted); margin-top: 4px; }
 
     /* Screenshots Placeholders */
-    .shots-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;
-    }
+    .shots-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
     .shot-slot {
       border-radius: var(--radius);
       border: 1.5px dashed rgba(255, 255, 255, 0.22);
@@ -238,8 +278,7 @@
       aspect-ratio: 16 / 9;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       text-align: center; padding: 24px; gap: 10px;
-      background:
-        repeating-linear-gradient(-45deg, rgba(255,255,255,0.015), rgba(255,255,255,0.015) 12px, transparent 12px, transparent 24px);
+      background: repeating-linear-gradient(-45deg, rgba(255,255,255,0.015), rgba(255,255,255,0.015) 12px, transparent 12px, transparent 24px);
     }
     .shot-icon {
       width: 44px; height: 44px; border-radius: 12px;
@@ -248,33 +287,26 @@
       border: 1px solid var(--border-strong);
       color: var(--text-muted);
     }
-    .shot-slot code {
-      font-family: var(--mono); font-size: 0.74rem; color: var(--cyan);
-      background: rgba(56, 189, 248, 0.09);
-      padding: 3px 8px; border-radius: 6px;
-    }
+    .shot-slot code { font-size: 0.74rem; padding: 3px 8px; }
     .shot-caption {
       padding: 13px 16px; border-top: 1px solid var(--border);
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
     }
     .shot-caption strong { font-size: 0.92rem; }
-    .shot-caption span { font-size: 0.78rem; color: var(--text-muted); }
+    .shot-caption span { font-size: 0.78rem; color: var(--text-muted); text-align: right; }
 
     /* Demo Video Placeholder */
     .video-box {
       border-radius: 18px;
       border: 1.5px dashed rgba(229, 9, 20, 0.45);
       background: linear-gradient(135deg, rgba(229, 9, 20, 0.09), rgba(16, 20, 29, 0.95) 55%);
-      padding: 36px 28px;
+      padding: 34px 28px;
       display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
     }
-    .video-box-left { max-width: 620px; }
-    .video-box h3 { font-size: 1.25rem; margin-bottom: 6px; }
+    .video-box-left { max-width: 640px; }
+    .video-box h3 { font-size: 1.22rem; margin-bottom: 6px; }
     .video-box p { color: var(--text-muted); font-size: 0.9rem; }
-    .video-box code {
-      font-family: var(--mono); font-size: 0.78rem; color: var(--amber);
-      background: rgba(251, 191, 36, 0.1); padding: 2px 6px; border-radius: 5px;
-    }
+    .video-box code { color: var(--amber); background: rgba(251, 191, 36, 0.1); }
 
     /* Architecture Diagram */
     .arch-wrap {
@@ -303,7 +335,7 @@
       margin-bottom: 4px; display: inline-block;
     }
     .arch-node h4 { font-size: 0.95rem; margin-bottom: 4px; }
-    .arch-node p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.45; }
+    .arch-node p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
     .arch-arrow {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       color: var(--text-dim); font-size: 0.68rem; text-align: center; gap: 4px;
@@ -324,20 +356,31 @@
       display: flex; flex-direction: column; gap: 10px;
     }
     .eng-num {
-      font-family: var(--mono); font-size: 0.75rem; font-weight: 700;
+      font-family: var(--mono); font-size: 0.74rem; font-weight: 700;
       color: var(--accent); letter-spacing: 0.06em;
     }
-    .eng-card h3 { font-size: 1.1rem; line-height: 1.3; }
+    .eng-card h3 { font-size: 1.08rem; line-height: 1.35; }
     .eng-card p { font-size: 0.88rem; color: var(--text-muted); }
-    .eng-bullets {
-      list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 4px;
+    .eng-bullets { list-style: none; display: flex; flex-direction: column; gap: 7px; margin-top: 4px; }
+    .eng-bullets li { font-size: 0.83rem; color: #d5dce7; padding-left: 16px; position: relative; }
+    .eng-bullets li::before { content: "▸"; position: absolute; left: 0; color: var(--emerald); }
+
+    /* Free Tier Table */
+    .table-wrap {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
     }
-    .eng-bullets li {
-      font-size: 0.83rem; color: #d5dce7; padding-left: 16px; position: relative;
+    table { width: 100%; border-collapse: collapse; min-width: 660px; font-size: 0.86rem; }
+    th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th {
+      font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--text-dim); background: rgba(255, 255, 255, 0.02);
     }
-    .eng-bullets li::before {
-      content: "▸"; position: absolute; left: 0; color: var(--emerald);
-    }
+    tr:last-child td { border-bottom: none; }
+    td strong { color: var(--text); }
+    td { color: var(--text-muted); }
 
     /* Tech Stack */
     .stack-grid {
@@ -404,16 +447,19 @@
       flex-wrap: wrap; gap: 14px;
     }
 
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+    }
     @media (max-width: 900px) {
       .hero-card { padding: 36px 26px; }
       .stats { grid-template-columns: repeat(2, 1fr); }
       .shots-grid, .cards-2 { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
     }
-    @media (max-width: 520px) {
+    @media (max-width: 560px) {
       .container { padding: 0 16px; }
-      .hero { padding-top: 32px; }
-      .stats { grid-template-columns: 1fr; }
+      .badge-mock { display: none; }
+      .stats, .features-grid { grid-template-columns: 1fr; }
       .ep-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
@@ -426,28 +472,30 @@
         <span>Family Movie Hub</span>
       </a>
       <nav class="nav-links">
-        <a href="#preview">Mock Catalog</a>
-        <a href="#screenshots">Screenshots</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#engineering">Engineering</a>
-        <a href="#stack">Tech Stack</a>
+        <a href="#features" data-i18n="nav_features"></a>
+        <a href="#preview" data-i18n="nav_preview"></a>
+        <a href="#screenshots" data-i18n="nav_screenshots"></a>
+        <a href="#architecture" data-i18n="nav_arch"></a>
+        <a href="#engineering" data-i18n="nav_eng"></a>
+        <a href="#freetier" data-i18n="nav_free"></a>
       </nav>
-      <span class="badge-mock">Mock Data Only</span>
+      <div class="nav-right">
+        <span class="badge-mock" data-i18n="badge_mock"></span>
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" id="btnLangTh" data-lang="th">TH</button>
+          <button type="button" class="lang-btn" id="btnLangEn" data-lang="en">EN</button>
+        </div>
+      </div>
     </div>
   </header>
 
   <main id="top" class="container">
     <!-- Hero -->
-    <section class="hero" style="padding-top: 34px;">
+    <section class="hero">
       <div class="hero-card">
-        <div class="hero-kicker">Full-Stack &amp; Android TV Portfolio Case Study</div>
-        <h1>Private Streaming Hub Built for Zero Cost &amp; Living-Room TV</h1>
-        <p class="hero-th">
-          แพลตฟอร์มสตรีมมิงส่วนตัวไร้โฆษณาสำหรับครอบครัว รองรับทั้ง Web PWA (React/TypeScript) และแอป Native Android TV (Kotlin + Media3) ทำงานบนโครงสร้าง Free Tier พร้อมระบบ Signed Proxy สำหรับไฟล์วิดีโอส่วนตัว
-        </p>
-        <p class="hero-sub">
-          An ad-free family media catalog and launcher spanning mobile web, desktop PWA, and Android TV 9/14 boxes — engineered with private object storage signing, strict RLS security, low-RAM TV optimizations, and automated CI builds.
-        </p>
+        <div class="hero-kicker" data-i18n="hero_kicker"></div>
+        <h1 data-i18n="hero_title"></h1>
+        <p class="hero-lead" data-i18n="hero_lead"></p>
         <div class="hero-meta">
           <span class="pill">React 18 + TypeScript + PWA</span>
           <span class="pill">Cloudflare Workers</span>
@@ -457,27 +505,55 @@
           <span class="pill">GitHub Actions CI</span>
         </div>
         <div class="hero-actions">
-          <a href="#demo-video" class="btn btn-primary">▶ Demo Video Slot</a>
-          <a href="#architecture" class="btn btn-ghost">Explore Architecture</a>
+          <a href="#demo-video" class="btn btn-primary" data-i18n="hero_cta_demo"></a>
+          <a href="#architecture" class="btn btn-ghost" data-i18n="hero_cta_arch"></a>
         </div>
       </div>
 
       <div class="stats">
         <div class="stat">
-          <div class="stat-value">2 Platforms</div>
-          <div class="stat-label">Web PWA + Native Android TV APK</div>
+          <div class="stat-value" data-i18n="stat1_val"></div>
+          <div class="stat-label" data-i18n="stat1_label"></div>
         </div>
         <div class="stat">
           <div class="stat-value">$0 / mo</div>
-          <div class="stat-label">Designed within Free Tier limits</div>
+          <div class="stat-label" data-i18n="stat2_label"></div>
         </div>
         <div class="stat">
           <div class="stat-value">12h / 4h</div>
-          <div class="stat-label">B2 Auth Cache / Signed URL TTL</div>
+          <div class="stat-label" data-i18n="stat3_label"></div>
         </div>
         <div class="stat">
           <div class="stat-value">API 24 → 34</div>
-          <div class="stat-label">Single APK (Android 9 &amp; 14 TV boxes)</div>
+          <div class="stat-label" data-i18n="stat4_label"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Features -->
+    <section id="features">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="feat_heading"></h2>
+          <p data-i18n="feat_sub"></p>
+        </div>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3 data-i18n="f1_title"></h3>
+          <p data-i18n="f1_desc"></p>
+        </div>
+        <div class="feature-card">
+          <h3 data-i18n="f2_title"></h3>
+          <p data-i18n="f2_desc"></p>
+        </div>
+        <div class="feature-card">
+          <h3 data-i18n="f3_title"></h3>
+          <p data-i18n="f3_desc"></p>
+        </div>
+        <div class="feature-card">
+          <h3 data-i18n="f4_title"></h3>
+          <p data-i18n="f4_desc"></p>
         </div>
       </div>
     </section>
@@ -486,13 +562,13 @@
     <section id="preview">
       <div class="section-head">
         <div>
-          <h2>Interactive UI Preview (Fictional Demo Data)</h2>
-          <p>Click any fictional card below to inspect the episode selector &amp; continue-watching flow. No external APIs or real media assets are loaded.</p>
+          <h2 data-i18n="preview_heading"></h2>
+          <p data-i18n="preview_sub"></p>
         </div>
         <div class="tabs" role="tablist" aria-label="Filter mock catalog">
-          <button class="tab active" data-filter="all">All</button>
-          <button class="tab" data-filter="movie">Movies</button>
-          <button class="tab" data-filter="series">Series</button>
+          <button class="tab active" data-filter="all" data-i18n="filter_all"></button>
+          <button class="tab" data-filter="movie" data-i18n="filter_movie"></button>
+          <button class="tab" data-filter="series" data-i18n="filter_series"></button>
         </div>
       </div>
       <div class="catalog-grid" id="catalogGrid"></div>
@@ -502,8 +578,8 @@
     <section id="screenshots">
       <div class="section-head">
         <div>
-          <h2>App Screenshots (Replace With Real Captures)</h2>
-          <p>Drop 3–4 real screenshots into <code>portfolio-showcase/screenshots/</code> and replace the placeholder boxes below with <code>&lt;img src="./screenshots/..." /&gt;</code>.</p>
+          <h2 data-i18n="shots_heading"></h2>
+          <p data-i18n-html="shots_sub"></p>
         </div>
       </div>
       <div class="shots-grid">
@@ -513,12 +589,12 @@
             <div class="shot-icon">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
             </div>
-            <strong>Placeholder 01 — Web PWA Home</strong>
+            <strong data-i18n="shot1_ph"></strong>
             <code>./screenshots/01-web-home.png</code>
           </div>
           <div class="shot-caption">
-            <strong>Home Catalog &amp; Continue Watching</strong>
-            <span>iPad / Desktop Web</span>
+            <strong data-i18n="shot1_title"></strong>
+            <span data-i18n="shot1_meta"></span>
           </div>
         </div>
 
@@ -528,12 +604,12 @@
             <div class="shot-icon">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"/></svg>
             </div>
-            <strong>Placeholder 02 — Watch Player</strong>
+            <strong data-i18n="shot2_ph"></strong>
             <code>./screenshots/02-player-ui.png</code>
           </div>
           <div class="shot-caption">
-            <strong>Custom Controls, Skip 10s &amp; HLS</strong>
-            <span>Web &amp; Mobile Player</span>
+            <strong data-i18n="shot2_title"></strong>
+            <span data-i18n="shot2_meta"></span>
           </div>
         </div>
 
@@ -543,12 +619,12 @@
             <div class="shot-icon">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
             </div>
-            <strong>Placeholder 03 — Admin Console</strong>
+            <strong data-i18n="shot3_ph"></strong>
             <code>./screenshots/03-admin-b2.png</code>
           </div>
           <div class="shot-caption">
-            <strong>Role-Gated CRUD &amp; B2 File Picker</strong>
-            <span>Blur private titles before upload</span>
+            <strong data-i18n="shot3_title"></strong>
+            <span data-i18n="shot3_meta"></span>
           </div>
         </div>
 
@@ -558,12 +634,12 @@
             <div class="shot-icon">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>
             </div>
-            <strong>Placeholder 04 — Android TV App</strong>
+            <strong data-i18n="shot4_ph"></strong>
             <code>./screenshots/04-android-tv.png</code>
           </div>
           <div class="shot-caption">
-            <strong>Kotlin + Media3 D-Pad TV Interface</strong>
-            <span>Android 9 &amp; 14 TV Boxes</span>
+            <strong data-i18n="shot4_title"></strong>
+            <span data-i18n="shot4_meta"></span>
           </div>
         </div>
       </div>
@@ -573,15 +649,11 @@
     <section id="demo-video">
       <div class="video-box">
         <div class="video-box-left">
-          <h3>Demo Video Walkthrough (Coming Soon)</h3>
-          <p>
-            Insert your unlisted YouTube, Loom, or MP4 walkthrough link here by updating the button URL in <code>portfolio-showcase/index.html</code> (recommended: 60–90s showing Web PWA → TV resume sync → B2 signed playback).
-          </p>
+          <h3 data-i18n="demo_heading"></h3>
+          <p data-i18n-html="demo_desc"></p>
         </div>
         <!-- Replace href="#" with your real demo video URL -->
-        <a href="#demo-video" class="btn btn-primary" id="demoLinkBtn" onclick="alert('Replace this button href with your real demo video URL (e.g. unlisted YouTube or Loom link).'); return false;">
-          ▶ Add Demo Video Link
-        </a>
+        <a href="#demo-video" class="btn btn-primary" id="demoLinkBtn" data-i18n="demo_btn"></a>
       </div>
     </section>
 
@@ -589,8 +661,8 @@
     <section id="architecture">
       <div class="section-head">
         <div>
-          <h2>System Architecture</h2>
-          <p>Zero-trust separation between clients, edge signing proxy, private object storage, and row-level-secured database.</p>
+          <h2 data-i18n="arch_heading"></h2>
+          <p data-i18n="arch_sub"></p>
         </div>
       </div>
       <div class="arch-wrap">
@@ -599,12 +671,12 @@
             <div class="arch-node">
               <span class="tag" style="color: var(--cyan);">Client · Web</span>
               <h4>React 18 + TS PWA</h4>
-              <p>Vite, Tailwind, hls.js, YouTube IFrame API. Served from Cloudflare Workers static assets binding.</p>
+              <p data-i18n="arch_web"></p>
             </div>
             <div class="arch-node">
               <span class="tag" style="color: var(--violet);">Client · Living Room</span>
               <h4>Kotlin Android TV</h4>
-              <p>Media3 ExoPlayer, Coil (RGB_565 / 10% RAM), hardened YouTube WebView, D-Pad navigation.</p>
+              <p data-i18n="arch_tv"></p>
             </div>
           </div>
 
@@ -618,12 +690,12 @@
             <div class="arch-node">
               <span class="tag" style="color: var(--amber);">Edge · Proxy</span>
               <h4>Cloudflare Worker</h4>
-              <p>Verifies Supabase Bearer JWT, blocks path traversal, caches B2 auth (12h), mints 4h signed URLs.</p>
+              <p data-i18n="arch_worker"></p>
             </div>
             <div class="arch-node">
               <span class="tag" style="color: var(--emerald);">Backend · Auth &amp; DB</span>
               <h4>Supabase Free</h4>
-              <p>Auth + PostgREST + PostgreSQL. Explicit GRANTs to <code>authenticated</code> only; zero <code>anon</code> access.</p>
+              <p data-i18n-html="arch_supabase"></p>
             </div>
           </div>
 
@@ -637,18 +709,18 @@
             <div class="arch-node">
               <span class="tag" style="color: #ff6b72;">Storage · Private</span>
               <h4>Backblaze B2 Bucket</h4>
-              <p>Private bucket never exposed directly. Clients stream range requests with short-lived auth tokens.</p>
+              <p data-i18n="arch_b2"></p>
             </div>
             <div class="arch-node">
               <span class="tag" style="color: var(--text-muted);">CI/CD · Automation</span>
               <h4>GitHub Actions</h4>
-              <p>Builds Android TV debug APK (JDK 17 / Gradle 8.7) &amp; runs Supabase keep-alive ping every 3 days.</p>
+              <p data-i18n="arch_ci"></p>
             </div>
           </div>
         </div>
         <div class="arch-footer">
-          <span>Security boundary: B2 keys &amp; bucket identifiers live exclusively in Worker secrets — never in Web bundles or APKs.</span>
-          <span>Optional enrichment: TMDB API for metadata/cast/logo lookup.</span>
+          <span data-i18n="arch_foot_left"></span>
+          <span data-i18n="arch_foot_right"></span>
         </div>
       </div>
     </section>
@@ -657,54 +729,102 @@
     <section id="engineering">
       <div class="section-head">
         <div>
-          <h2>4 Technical Challenges Solved</h2>
-          <p>Real production constraints encountered while shipping across web browsers, private cloud storage, and low-RAM TV hardware.</p>
+          <h2 data-i18n="eng_heading"></h2>
+          <p data-i18n="eng_sub"></p>
         </div>
       </div>
       <div class="cards-2">
         <article class="eng-card">
           <div class="eng-num">01 / SECURITY &amp; EDGE</div>
           <h3>Private B2 Signed Proxy</h3>
-          <p>Keeping self-hosted videos private in Backblaze B2 without shipping storage credentials to browsers or Android TV APKs.</p>
+          <p data-i18n="e1_desc"></p>
           <ul class="eng-bullets">
-            <li>Cloudflare Worker validates caller's Supabase Bearer JWT via <code>/auth/v1/user</code> on every sign/list request.</li>
-            <li>Blocks path traversal (<code>..</code>, leading <code>/</code>, <code>\</code>, <code>?</code>, <code>#</code>, control chars).</li>
-            <li>Caches B2 account auth for 12h with automatic 401 refresh; issues 4h download tokens cached client-side.</li>
+            <li data-i18n-html="e1_b1"></li>
+            <li data-i18n-html="e1_b2"></li>
+            <li data-i18n="e1_b3"></li>
           </ul>
         </article>
 
         <article class="eng-card">
           <div class="eng-num">02 / MEDIA &amp; TV UX</div>
           <h3>Same-Origin YouTube Reuse &amp; Ad-Guard</h3>
-          <p>Embedding YouTube reliably inside an Android TV WebView without focus hijacking, redirects, or repeated Chromium teardown.</p>
+          <p data-i18n="e2_desc"></p>
           <ul class="eng-bullets">
-            <li>Loads player HTML via <code>loadDataWithBaseURL</code> anchored to the app's own origin.</li>
-            <li>Reuses the live <code>YT.Player</code> instance via <code>loadVideoById()</code> on consecutive YouTube episodes.</li>
-            <li>Locks D-Pad focus with <code>FOCUS_BLOCK_DESCENDANTS</code>, blocks external navigation, and debounces remote seeks.</li>
+            <li data-i18n-html="e2_b1"></li>
+            <li data-i18n-html="e2_b2"></li>
+            <li data-i18n-html="e2_b3"></li>
           </ul>
         </article>
 
         <article class="eng-card">
           <div class="eng-num">03 / PERFORMANCE</div>
           <h3>Android TV 9 Memory Optimization</h3>
-          <p>Delivering smooth scrolling and instant Back navigation on an older Android 9 TV box alongside Android 14 in a single APK.</p>
+          <p data-i18n="e3_desc"></p>
           <ul class="eng-bullets">
-            <li>Built with lightweight XML Views (zero Compose overhead) targeting API 24 → 34.</li>
-            <li>Tuned Coil image loader: 10% RAM cap, <code>RGB_565</code> bitmaps (50% less RAM), and 40 MB bounded disk cache.</li>
-            <li>Flushes final watch progress on an app-scoped coroutine (<code>appScope</code>) so Back closes the player instantly.</li>
+            <li data-i18n="e3_b1"></li>
+            <li data-i18n-html="e3_b2"></li>
+            <li data-i18n-html="e3_b3"></li>
           </ul>
         </article>
 
         <article class="eng-card">
           <div class="eng-num">04 / DATA INTEGRITY</div>
-          <h3>Safe GET → PATCH/POST Progress Sync</h3>
-          <p>Preventing duplicate movie progress rows when PostgreSQL uses partial unique indexes incompatible with standard upsert.</p>
+          <h3>GET → PATCH/POST Progress Sync</h3>
+          <p data-i18n="e4_desc"></p>
           <ul class="eng-bullets">
-            <li>Two partial unique indexes: movies (<code>episode_id IS NULL</code>) and series (<code>episode_id IS NOT NULL</code>).</li>
-            <li>Explicit <code>GET → PATCH/POST</code> sync in both TypeScript and Kotlin instead of <code>.upsert(onConflict)</code>.</li>
-            <li>Serialized with a coroutine <code>Mutex</code> on Android TV to eliminate race conditions during rapid seeking or exit.</li>
+            <li data-i18n-html="e4_b1"></li>
+            <li data-i18n-html="e4_b2"></li>
+            <li data-i18n-html="e4_b3"></li>
           </ul>
         </article>
+      </div>
+    </section>
+
+    <!-- Free Tier Constraints Solved -->
+    <section id="freetier">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="ft_heading"></h2>
+          <p data-i18n="ft_sub"></p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="ft_col1"></th>
+              <th data-i18n="ft_col2"></th>
+              <th data-i18n="ft_col3"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Supabase Free Inactivity Pause</strong></td>
+              <td data-i18n="ft_r1_imp"></td>
+              <td data-i18n-html="ft_r1_sol"></td>
+            </tr>
+            <tr>
+              <td><strong>Private Backblaze B2 Key &amp; API Limits</strong></td>
+              <td data-i18n="ft_r2_imp"></td>
+              <td data-i18n="ft_r2_sol"></td>
+            </tr>
+            <tr>
+              <td><strong>Low-RAM Android 9 TV Box</strong></td>
+              <td data-i18n="ft_r3_imp"></td>
+              <td data-i18n-html="ft_r3_sol"></td>
+            </tr>
+            <tr>
+              <td><strong>PostgREST Partial Unique Index</strong></td>
+              <td data-i18n-html="ft_r4_imp"></td>
+              <td data-i18n-html="ft_r4_sol"></td>
+            </tr>
+            <tr>
+              <td><strong>Zero-Local-SDK APK Builds</strong></td>
+              <td data-i18n="ft_r5_imp"></td>
+              <td data-i18n-html="ft_r5_sol"></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -712,8 +832,8 @@
     <section id="stack">
       <div class="section-head">
         <div>
-          <h2>Tech Stack</h2>
-          <p>Pragmatic, minimal-dependency choices optimized for maintainability and zero monthly hosting cost.</p>
+          <h2 data-i18n="stack_heading"></h2>
+          <p data-i18n="stack_sub"></p>
         </div>
       </div>
       <div class="stack-grid">
@@ -769,9 +889,7 @@
 
   <footer>
     <div class="container footer-inner">
-      <div>
-        <strong style="color: var(--text);">Family Movie Hub</strong> · Portfolio Showcase (100% Fictional Mock Data)
-      </div>
+      <div data-i18n-html="footer_left"></div>
       <div style="display:flex; gap:18px; flex-wrap:wrap;">
         <span>GitHub: <code>&lt;YOUR_REPO_URL&gt;</code></span>
         <span>Contact: <code>&lt;YOUR_EMAIL&gt;</code></span>
@@ -791,15 +909,216 @@
       </div>
       <div class="modal-body">
         <p id="modalSynopsis"></p>
-        <div style="font-size:0.8rem; color:var(--text-dim); margin-bottom:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">
-          Mock Episode Selector (Demo State)
-        </div>
+        <div id="modalEpLabel" style="font-size:0.78rem; color:var(--text-dim); margin-bottom:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em;"></div>
         <div class="ep-grid" id="modalEpisodes"></div>
       </div>
     </div>
   </div>
 
   <script>
+    const I18N = {
+      th: {
+        badge_mock: 'ข้อมูลจำลอง 100%',
+        nav_features: 'ฟีเจอร์เด่น',
+        nav_preview: 'ตัวอย่าง UI',
+        nav_screenshots: 'ภาพหน้าจอ',
+        nav_arch: 'สถาปัตยกรรม',
+        nav_eng: 'โจทย์เทคนิค',
+        nav_free: 'Free Tier',
+        hero_kicker: 'กรณีศึกษา Portfolio · Full-Stack & Android TV',
+        hero_title: 'แพลตฟอร์มสตรีมมิงส่วนตัวไร้โฆษณาบนโครงสร้าง Zero-Cost & Android TV',
+        hero_lead: 'ศูนย์รวมหนังและซีรีส์สำหรับครอบครัวที่ใช้งานง่ายทั้งบน iPad, มือถือ และกล่อง Android TV 9/14 ออกแบบด้วย React/TypeScript PWA, Cloudflare Workers (Private B2 Signed Proxy), Supabase RLS และ Kotlin Media3 ExoPlayer — โดยคุมต้นทุนให้อยู่ใน Free Tier ทั้งหมด',
+        hero_cta_demo: '▶ ดูช่องคลิปเดโม',
+        hero_cta_arch: 'ดูสถาปัตยกรรมระบบ',
+        stat1_val: '2 แพลตฟอร์ม',
+        stat1_label: 'Web PWA + Native Android TV APK',
+        stat2_label: 'ออกแบบให้รันบน Free Tier ทั้งหมด',
+        stat3_label: 'B2 Auth Cache / อายุลิงก์ Signed URL',
+        stat4_label: 'APK เดียวรองรับกล่อง Android 9 & 14',
+        feat_heading: 'ฟีเจอร์เด่นของระบบ',
+        feat_sub: 'ออกแบบให้ผู้ใหญ่ในบ้านใช้งานได้ทันทีผ่านทัชสกรีนหรือรีโมต D-Pad โดยไม่ยุ่งยาก',
+        f1_title: 'Unified Streaming UX',
+        f1_desc: 'ธีมมืดสบายตา มีแถวดูต่อ (Continue Watching), ป้ายพากย์ไทย/ซับไทย, ตารางเลือกตอน และทางลัดเปิดแอปถูกลิขสิทธิ์',
+        f2_title: 'Dual Playback Engines',
+        f2_desc: 'รองรับทั้ง .mp4 / .m3u8 (HLS) ผ่าน hls.js และ Media3 ExoPlayer รวมถึง YouTube fallback ที่ล็อกโฟกัสสำหรับทีวี',
+        f3_title: 'Cross-Device Resume Sync',
+        f3_desc: 'ซิงก์ตำแหน่งการดูข้ามมือถือ คอม และทีวีอัตโนมัติ พร้อมขยับไปตอนถัดไปเมื่อดูจบ ≥ 95%',
+        f4_title: 'Role-Gated Admin Console',
+        f4_desc: 'หน้า /admin เฉพาะสิทธิ์ admin สำหรับจัดการข้อมูล เลือกไฟล์จาก B2 ผ่าน Proxy และส่งออก Backup JSON',
+        preview_heading: 'ตัวอย่าง UI แคตตาล็อก (ข้อมูลจำลองทั้งหมด)',
+        preview_sub: 'คลิกที่การ์ดเรื่องสมมติเพื่อดูหน้าเลือกตอนและสถานะดูต่อ — ไม่มีการเรียก API หรือรูปหนังจริงที่มีลิขสิทธิ์',
+        filter_all: 'ทั้งหมด',
+        filter_movie: 'ภาพยนตร์',
+        filter_series: 'ซีรีส์',
+        shots_heading: 'พื้นที่วางภาพแคปหน้าจอจริง (3–4 ภาพ)',
+        shots_sub: 'นำภาพแคปหน้าจอจริงมาวางใน <code>portfolio-showcase/screenshots/</code> แล้วเปลี่ยนกล่องด้านล่างเป็น <code>&lt;img src="./screenshots/..." /&gt;</code>',
+        shot1_ph: 'Placeholder 01 — หน้าหลัก Web PWA',
+        shot1_title: 'Home Catalog & Continue Watching',
+        shot1_meta: 'iPad / Desktop Web',
+        shot2_ph: 'Placeholder 02 — หน้าเครื่องเล่นวิดีโอ',
+        shot2_title: 'Custom Controls, Skip 10s & HLS',
+        shot2_meta: 'Web & Mobile Player',
+        shot3_ph: 'Placeholder 03 — หน้า Admin Console',
+        shot3_title: 'Role-Gated CRUD & B2 File Picker',
+        shot3_meta: 'เบลอชื่อไฟล์ส่วนตัวก่อนอัปโหลด',
+        shot4_ph: 'Placeholder 04 — แอป Android TV',
+        shot4_title: 'Kotlin + Media3 D-Pad TV UI',
+        shot4_meta: 'Android 9 & 14 TV Boxes',
+        demo_heading: 'ช่องวางลิงก์คลิปเดโม (Video Walkthrough)',
+        demo_desc: 'นำลิงก์ YouTube Unlisted หรือ Loom ความยาวประมาณ 60–90 วินาที มาแทนที่ <code>href</code> ของปุ่มใน <code>portfolio-showcase/index.html</code> (โชว์ Web PWA → ซิงก์ไปดูต่อบน TV → เล่นไฟล์ผ่าน B2 Signed Proxy)',
+        demo_btn: '▶ ใส่ลิงก์คลิปเดโมที่นี่',
+        demo_alert: 'แก้ไข href ของปุ่มนี้ใน portfolio-showcase/index.html ให้เป็นลิงก์คลิปเดโมจริงของคุณ (เช่น YouTube Unlisted หรือ Loom)',
+        arch_heading: 'สถาปัตยกรรมระบบ (System Architecture)',
+        arch_sub: 'แยกขอบเขตความปลอดภัยชัดเจนระหว่าง Client, Edge Proxy, Object Storage แบบ Private และฐานข้อมูลที่บังคับใช้ RLS',
+        arch_web: 'Vite, Tailwind, hls.js และ YouTube IFrame API เสิร์ฟผ่าน Static Assets binding บน Cloudflare Workers',
+        arch_tv: 'Media3 ExoPlayer, Coil (RGB_565 / RAM 10%), Hardened YouTube WebView และ D-Pad navigation',
+        arch_worker: 'ตรวจสอบ Supabase Bearer JWT, กัน path traversal, แคช B2 auth นาน 12 ชม. และออกลิงก์ Signed URL อายุ 4 ชม.',
+        arch_supabase: 'Auth + PostgREST + PostgreSQL โดยให้ GRANT เฉพาะ <code>authenticated</code> และปิดสิทธิ์ <code>anon</code> ทั้งหมด',
+        arch_b2: 'Bucket ส่วนตัวที่ห้ามเข้าถึงตรงจากภายนอก Client สตรีมแบบ range request ด้วย token ระยะสั้น',
+        arch_ci: 'Build debug APK อัตโนมัติ (JDK 17 / Gradle 8.7) และรัน Supabase keep-alive ping ทุก 3 วัน',
+        arch_foot_left: 'ขอบเขตความปลอดภัย: คีย์ B2 และชื่อ bucket เก็บอยู่ใน Worker secrets เท่านั้น ไม่เคยหลุดเข้า Web bundle หรือ APK',
+        arch_foot_right: 'ส่วนเสริมแบบไม่บังคับ: ใช้ TMDB API ดึงข้อมูลเรื่องย่อ/โลโก้/นักแสดง',
+        eng_heading: '4 ปัญหาเทคนิคสำคัญที่แก้ได้จริง',
+        eng_sub: 'ข้อจำกัดจริงจากการรันระบบข้ามเบราว์เซอร์, พื้นที่เก็บไฟล์ส่วนตัว และกล่อง Android TV แรมน้อย',
+        e1_desc: 'เก็บไฟล์วิดีโอส่วนตัวบน Backblaze B2 โดยไม่ฝังคีย์หรือชื่อ bucket ไว้ใน Web bundle และ APK',
+        e1_b1: 'Cloudflare Worker ตรวจสอบ Supabase Bearer JWT กับ <code>/auth/v1/user</code> ทุกครั้งก่อนออกลิงก์หรือดูรายชื่อไฟล์',
+        e1_b2: 'ป้องกัน path traversal (บล็อก <code>..</code>, <code>/</code> นำหน้า, <code>\\</code>, <code>?</code>, <code>#</code> และอักขระควบคุม)',
+        e1_b3: 'แคช B2 account auth นาน 12 ชม. (รีเฟรชอัตโนมัติเมื่อเจอ 401) และออก download token อายุ 4 ชม. พร้อมแคชฝั่ง Client',
+        e2_desc: 'ฝัง YouTube ใน WebView บน Android TV ให้เสถียร ไม่แย่งโฟกัสรีโมต และไม่ต้องสร้าง Chromium ใหม่ทุกตอน',
+        e2_b1: 'โหลด HTML ผ่าน <code>loadDataWithBaseURL</code> ที่ผูกกับ origin ของแอปเอง',
+        e2_b2: 'Reuse instance <code>YT.Player</code> เดิมด้วยคำสั่ง <code>loadVideoById()</code> เมื่อเปลี่ยนตอน YouTube ต่อเนื่อง',
+        e2_b3: 'ล็อกโฟกัสด้วย <code>FOCUS_BLOCK_DESCENDANTS</code>, บล็อก redirect ภายนอก และใส่ seek debounce ป้องกันรีโมตค้าง',
+        e3_desc: 'ทำให้แอปเดียวรันลื่นทั้งกล่อง Android 9 แรมน้อยและ Android 14 พร้อมกด Back ออกจากหน้าเล่นได้ทันที',
+        e3_b1: 'ใช้ XML Views น้ำหนักเบาแทน Compose และคอมไพล์ APK เดียวครอบคลุม API 24 → 34',
+        e3_b2: 'จูน Coil: จำกัด memory cache ที่ 10%, ถอดรหัสแบบ <code>RGB_565</code> (ลด RAM 50%) และจำกัด disk cache 40 MB',
+        e3_b3: 'ส่งคำสั่งบันทึก progress สุดท้ายผ่าน <code>appScope</code> (Application coroutine scope) ทำให้ปิดหน้า player ได้ทันทีโดยไม่รอเน็ต',
+        e4_desc: 'ป้องกันปัญหาแถว progress ของหนังซ้ำซ้อน เมื่อ PostgreSQL ใช้ partial unique index ที่ PostgREST upsert ไม่รองรับ',
+        e4_b1: 'แยก 2 partial unique indexes: หนัง (<code>episode_id IS NULL</code>) และซีรีส์ (<code>episode_id IS NOT NULL</code>)',
+        e4_b2: 'เขียนลอจิก <code>GET → PATCH/POST</code> ชัดเจนทั้งฝั่ง TypeScript และ Kotlin แทนการใช้ <code>.upsert(onConflict)</code>',
+        e4_b3: 'ครอบด้วย coroutine <code>Mutex</code> บน Android TV เพื่อกัน race condition เวลาเลื่อนเวลาเร็วๆ หรือกดออกทันที',
+        ft_heading: 'ข้อจำกัดของ Free Tier ที่แก้จริง',
+        ft_sub: 'แนวทางแก้ปัญหาเชิงวิศวกรรมเพื่อให้ระบบทั้งหมดทำงานได้จริงภายใต้โควต้าฟรี',
+        ft_col1: 'ข้อจำกัด',
+        ft_col2: 'ผลกระทบ',
+        ft_col3: 'วิธีแก้ที่ใช้จริง',
+        ft_r1_imp: 'ฐานข้อมูล Supabase Free หยุดพักอัตโนมัติถ้าไม่มีการใช้งานราว 7 วัน',
+        ft_r1_sol: 'ตั้ง GitHub Actions cron (<code>supabase-keepalive.yml</code>) ยิง ping <code>/auth/v1/health</code> ทุก 3 วัน',
+        ft_r2_imp: 'ห้ามเปิดเผยคีย์ B2 และการขอ auth ใหม่ทุก request ทำให้เล่นช้าและเปลืองโควต้า',
+        ft_r2_sol: 'ใช้ Cloudflare Worker แคช B2 auth 12 ชม. และออกลิงก์ Signed URL อายุ 4 ชม. หลังตรวจ JWT',
+        ft_r3_imp: 'UI หนักหรือรูปความละเอียดสูงทำให้กล่อง Android 9 เกิดอาการกระตุกหรือ OOM',
+        ft_r3_sol: 'ไม่ใช้ Compose, บังคับ Coil <code>RGB_565</code> + RAM 10% + disk cache 40 MB และ reuse YouTube WebView',
+        ft_r4_imp: '<code>.upsert(onConflict)</code> ใช้งานไม่ได้กับ partial unique index ที่มี <code>episode_id IS NULL</code>',
+        ft_r4_sol: 'ใช้ <code>GET → PATCH/POST</code> แทนทั้ง Web และ TV พร้อม <code>Mutex</code> ป้องกันการเขียนซ้อน',
+        ft_r5_imp: 'การ build APK บนเครื่องส่วนตัวหลายเครื่องตั้งค่า SDK ยุ่งยาก',
+        ft_r5_sol: 'ใช้ GitHub Actions (<code>build-android-tv.yml</code>) build ด้วย JDK 17 + Gradle 8.7 และอัปโหลด artifact',
+        stack_heading: 'Tech Stack',
+        stack_sub: 'เลือกเครื่องมือที่เรียบง่าย Dependency น้อย ดูแลรักษาง่าย และคุมค่าใช้จ่ายเป็นศูนย์',
+        footer_left: '<strong style="color: var(--text);">Family Movie Hub</strong> · หน้า Showcase สำหรับ Portfolio (ข้อมูลจำลอง 100%)',
+        modal_ep_label: 'ตัวอย่างตัวเลือกตอน (ข้อมูลจำลอง)',
+        modal_play_movie: 'เล่นภาพยนตร์'
+      },
+      en: {
+        badge_mock: 'Mock Data Only',
+        nav_features: 'Features',
+        nav_preview: 'UI Preview',
+        nav_screenshots: 'Screenshots',
+        nav_arch: 'Architecture',
+        nav_eng: 'Engineering',
+        nav_free: 'Free Tier',
+        hero_kicker: 'Full-Stack & Android TV Portfolio Case Study',
+        hero_title: 'Private Streaming Hub Built for Zero Cost & Living-Room TV',
+        hero_lead: 'An ad-free family media catalog and launcher spanning iPad, mobile web, desktop PWA, and Android TV 9/14 boxes — engineered with React/TypeScript, Cloudflare Workers (Private B2 Signed Proxy), Supabase RLS, and Kotlin Media3 ExoPlayer within Free Tier limits.',
+        hero_cta_demo: '▶ Demo Video Slot',
+        hero_cta_arch: 'Explore Architecture',
+        stat1_val: '2 Platforms',
+        stat1_label: 'Web PWA + Native Android TV APK',
+        stat2_label: 'Designed within Free Tier limits',
+        stat3_label: 'B2 Auth Cache / Signed URL TTL',
+        stat4_label: 'Single APK (Android 9 & 14 TV boxes)',
+        feat_heading: 'Key Features',
+        feat_sub: 'Designed for effortless everyday use via touchscreen or D-Pad remote with zero clutter.',
+        f1_title: 'Unified Streaming UX',
+        f1_desc: 'Clean dark interface with Continue Watching, Thai dub/sub tags, numbered episode grid, and official app deep links.',
+        f2_title: 'Dual Playback Engines',
+        f2_desc: 'Streams .mp4 / .m3u8 (HLS) via hls.js and Media3 ExoPlayer, plus a hardened YouTube fallback for Android TV.',
+        f3_title: 'Cross-Device Resume Sync',
+        f3_desc: 'Syncs playback position across mobile, desktop, and TV — auto-advances to the next episode once ≥ 95% complete.',
+        f4_title: 'Role-Gated Admin Console',
+        f4_desc: 'Admin-only /admin dashboard for CRUD management, B2 file browsing through the proxy, and JSON backup exports.',
+        preview_heading: 'Interactive UI Preview (Fictional Demo Data)',
+        preview_sub: 'Click any fictional card below to inspect the episode selector & continue-watching flow. No external APIs or real media assets are loaded.',
+        filter_all: 'All',
+        filter_movie: 'Movies',
+        filter_series: 'Series',
+        shots_heading: 'App Screenshots (Replace With Real Captures)',
+        shots_sub: 'Drop 3–4 real screenshots into <code>portfolio-showcase/screenshots/</code> and replace the placeholder boxes below with <code>&lt;img src="./screenshots/..." /&gt;</code>.',
+        shot1_ph: 'Placeholder 01 — Web PWA Home',
+        shot1_title: 'Home Catalog & Continue Watching',
+        shot1_meta: 'iPad / Desktop Web',
+        shot2_ph: 'Placeholder 02 — Watch Player',
+        shot2_title: 'Custom Controls, Skip 10s & HLS',
+        shot2_meta: 'Web & Mobile Player',
+        shot3_ph: 'Placeholder 03 — Admin Console',
+        shot3_title: 'Role-Gated CRUD & B2 File Picker',
+        shot3_meta: 'Blur private titles before upload',
+        shot4_ph: 'Placeholder 04 — Android TV App',
+        shot4_title: 'Kotlin + Media3 D-Pad TV UI',
+        shot4_meta: 'Android 9 & 14 TV Boxes',
+        demo_heading: 'Demo Video Walkthrough (Coming Soon)',
+        demo_desc: 'Insert your unlisted YouTube, Loom, or MP4 walkthrough link here by updating the button <code>href</code> in <code>portfolio-showcase/index.html</code> (recommended: 60–90s showing Web PWA → TV resume sync → B2 signed playback).',
+        demo_btn: '▶ Add Demo Video Link',
+        demo_alert: 'Replace this button href in portfolio-showcase/index.html with your real demo video URL (e.g. unlisted YouTube or Loom link).',
+        arch_heading: 'System Architecture',
+        arch_sub: 'Zero-trust separation between clients, edge signing proxy, private object storage, and row-level-secured database.',
+        arch_web: 'Vite, Tailwind, hls.js, and YouTube IFrame API. Served from Cloudflare Workers static assets binding.',
+        arch_tv: 'Media3 ExoPlayer, Coil (RGB_565 / 10% RAM), hardened YouTube WebView, and D-Pad navigation.',
+        arch_worker: 'Verifies Supabase Bearer JWT, blocks path traversal, caches B2 auth (12h), and mints 4h signed URLs.',
+        arch_supabase: 'Auth + PostgREST + PostgreSQL. Explicit GRANTs to <code>authenticated</code> only; zero <code>anon</code> access.',
+        arch_b2: 'Private bucket never exposed directly. Clients stream range requests with short-lived auth tokens.',
+        arch_ci: 'Builds Android TV debug APK (JDK 17 / Gradle 8.7) & runs Supabase keep-alive ping every 3 days.',
+        arch_foot_left: 'Security boundary: B2 keys & bucket identifiers live exclusively in Worker secrets — never in Web bundles or APKs.',
+        arch_foot_right: 'Optional enrichment: TMDB API for metadata/cast/logo lookup.',
+        eng_heading: '4 Technical Challenges Solved',
+        eng_sub: 'Real production constraints encountered across web browsers, private cloud storage, and low-RAM TV hardware.',
+        e1_desc: 'Keeping self-hosted videos private in Backblaze B2 without shipping storage credentials or bucket names to clients.',
+        e1_b1: 'Cloudflare Worker validates caller’s Supabase Bearer JWT via <code>/auth/v1/user</code> on every sign/list request.',
+        e1_b2: 'Blocks path traversal (<code>..</code>, leading <code>/</code>, <code>\\</code>, <code>?</code>, <code>#</code>, control chars).',
+        e1_b3: 'Caches B2 account auth for 12h with automatic 401 refresh; issues 4h download tokens cached client-side.',
+        e2_desc: 'Embedding YouTube reliably inside an Android TV WebView without focus hijacking, redirects, or repeated Chromium teardown.',
+        e2_b1: 'Loads player HTML via <code>loadDataWithBaseURL</code> anchored to the app’s own origin.',
+        e2_b2: 'Reuses the live <code>YT.Player</code> instance via <code>loadVideoById()</code> on consecutive YouTube episodes.',
+        e2_b3: 'Locks D-Pad focus with <code>FOCUS_BLOCK_DESCENDANTS</code>, blocks external navigation, and debounces remote seeks.',
+        e3_desc: 'Delivering smooth scrolling and instant Back navigation on an older Android 9 TV box alongside Android 14 in a single APK.',
+        e3_b1: 'Built with lightweight XML Views (zero Compose overhead) targeting API 24 → 34.',
+        e3_b2: 'Tuned Coil image loader: 10% RAM cap, <code>RGB_565</code> bitmaps (50% less RAM), and 40 MB bounded disk cache.',
+        e3_b3: 'Flushes final watch progress on an app-scoped coroutine (<code>appScope</code>) so Back closes the player instantly.',
+        e4_desc: 'Preventing duplicate movie progress rows when PostgreSQL uses partial unique indexes incompatible with standard upsert.',
+        e4_b1: 'Two partial unique indexes: movies (<code>episode_id IS NULL</code>) and series (<code>episode_id IS NOT NULL</code>).',
+        e4_b2: 'Explicit <code>GET → PATCH/POST</code> sync in both TypeScript and Kotlin instead of <code>.upsert(onConflict)</code>.',
+        e4_b3: 'Serialized with a coroutine <code>Mutex</code> on Android TV to eliminate race conditions during rapid seeking or exit.',
+        ft_heading: 'Real Free-Tier Constraints Solved',
+        ft_sub: 'Pragmatic engineering workarounds keeping the entire stack running reliably at zero monthly cost.',
+        ft_col1: 'Constraint',
+        ft_col2: 'Impact',
+        ft_col3: 'Solution Implemented',
+        ft_r1_imp: 'Database pauses automatically after ~7 days of inactivity.',
+        ft_r1_sol: 'Automated GitHub Actions cron (<code>supabase-keepalive.yml</code>) pings <code>/auth/v1/health</code> every 3 days.',
+        ft_r2_imp: 'Exposing B2 keys is unsafe; calling auth per request adds latency and API usage.',
+        ft_r2_sol: 'Cloudflare Worker caches B2 auth for 12h and mints 4h signed download URLs gated by Supabase JWT.',
+        ft_r3_imp: 'Heavy UI frameworks or ARGB images cause jank and OOM on older Android 9 boxes.',
+        ft_r3_sol: 'XML Views (no Compose), Coil <code>RGB_565</code> + 10% RAM cap + 40 MB disk cache, and reusable YouTube WebView.',
+        ft_r4_imp: 'Standard <code>.upsert(onConflict)</code> fails on partial unique indexes with <code>episode_id IS NULL</code>.',
+        ft_r4_sol: 'Explicit <code>GET → PATCH/POST</code> sync on Web and TV, serialized with a <code>Mutex</code> on Android TV.',
+        ft_r5_imp: 'Building APKs manually across machines is fragile and slow.',
+        ft_r5_sol: 'GitHub Actions (<code>build-android-tv.yml</code>) builds via JDK 17 + Gradle 8.7 and uploads the APK artifact.',
+        stack_heading: 'Tech Stack',
+        stack_sub: 'Pragmatic, minimal-dependency choices optimized for maintainability and zero monthly hosting cost.',
+        footer_left: '<strong style="color: var(--text);">Family Movie Hub</strong> · Portfolio Showcase (100% Fictional Mock Data)',
+        modal_ep_label: 'Mock Episode Selector (Demo State)',
+        modal_play_movie: 'Play Movie'
+      }
+    };
+
     // 100% fictional original mock catalog — zero copyrighted titles, zero external calls.
     const MOCK_CATALOG = [
       {
@@ -807,80 +1126,102 @@
         title: 'Midnight Harbor',
         type: 'series',
         year: 2025,
-        tag: 'Series · Thai Dub',
+        tag: { th: 'ซีรีส์ · พากย์ไทย', en: 'Series · Thai Dub' },
         progress: 68,
         episodes: 8,
         lastEp: 5,
         colorA: '#1d3557',
         colorB: '#e63946',
-        synopsis: 'A fictional slow-burn mystery set in a quiet coastal town where a retired radio operator picks up an unexplained midnight broadcast.'
+        synopsis: {
+          th: 'เรื่องแต่งแนวลึกลับในเมืองชายฝั่งที่เงียบสงบ เมื่อพนักงานวิทยุปลดเกษียณจับสัญญาณปริศนายามเที่ยงคืนได้โดยบังเอิญ',
+          en: 'A fictional slow-burn mystery set in a quiet coastal town where a retired radio operator picks up an unexplained midnight broadcast.'
+        }
       },
       {
         id: 'paper-lanterns',
         title: 'Paper Lanterns',
         type: 'movie',
         year: 2024,
-        tag: 'Movie · Thai Sub',
+        tag: { th: 'หนัง · ซับไทย', en: 'Movie · Thai Sub' },
         progress: 42,
         episodes: 1,
         lastEp: 1,
         colorA: '#3d1e2e',
         colorB: '#f4a261',
-        synopsis: 'An original heartwarming family drama following three siblings who reunite to restore their grandmother’s lantern workshop.'
+        synopsis: {
+          th: 'เรื่องแต่งแนวครอบครัวอบอุ่น เมื่อพี่น้องสามคนกลับมาร่วมมือกันฟื้นฟูร้านทำโคมไฟของคุณยาย',
+          en: 'An original heartwarming family drama following three siblings who reunite to restore their grandmother’s lantern workshop.'
+        }
       },
       {
         id: 'orbit-09',
         title: 'Orbit 09',
         type: 'movie',
         year: 2026,
-        tag: 'Movie · 4K HLS',
+        tag: { th: 'หนัง · 4K HLS', en: 'Movie · 4K HLS' },
         progress: 0,
         episodes: 1,
         lastEp: 1,
         colorA: '#0b192c',
         colorB: '#38bdf8',
-        synopsis: 'A fictional sci-fi short feature about an automated relay satellite drifting beyond communication range.'
+        synopsis: {
+          th: 'ภาพยนตร์สั้นไซไฟสมมติเกี่ยวกับดาวเทียมสื่อสารอัตโนมัติที่ลอยหลุดออกนอกระยะรับสัญญาณ',
+          en: 'A fictional sci-fi short feature about an automated relay satellite drifting beyond communication range.'
+        }
       },
       {
         id: 'quiet-kitchen',
         title: 'The Quiet Kitchen',
         type: 'series',
         year: 2025,
-        tag: 'Series · Cozy',
+        tag: { th: 'ซีรีส์ · สบายตา', en: 'Series · Cozy' },
         progress: 85,
         episodes: 6,
         lastEp: 5,
         colorA: '#1b4332',
         colorB: '#52b788',
-        synopsis: 'A relaxing fictional documentary-style series celebrating simple home-cooked dishes passed down across generations.'
+        synopsis: {
+          th: 'ซีรีส์กึ่งสารคดีสมมติที่ถ่ายทอดเรื่องราวอาหารทำเองเรียบง่ายซึ่งส่งต่อกันในครอบครัวจากรุ่นสู่รุ่น',
+          en: 'A relaxing fictional documentary-style series celebrating simple home-cooked dishes passed down across generations.'
+        }
       },
       {
         id: 'coastal-express',
         title: 'Coastal Express',
         type: 'movie',
         year: 2023,
-        tag: 'Movie · Thai Dub',
+        tag: { th: 'หนัง · พากย์ไทย', en: 'Movie · Thai Dub' },
         progress: 24,
         episodes: 1,
         lastEp: 1,
         colorA: '#2b2d42',
         colorB: '#a78bfa',
-        synopsis: 'An imagined cross-country rail journey filmed across misty hills, seaside viaducts, and small mountain stations.'
+        synopsis: {
+          th: 'การเดินทางด้วยรถไฟข้ามภูมิประเทศสมมติ ผ่านหุบเขาในสายหมอก สะพานเลียบทะเล และสถานีเล็กๆ บนยอดเขา',
+          en: 'An imagined cross-country rail journey filmed across misty hills, seaside viaducts, and small mountain stations.'
+        }
       },
       {
         id: 'echoes-of-rain',
         title: 'Echoes of Rain',
         type: 'series',
         year: 2026,
-        tag: 'Series · New',
+        tag: { th: 'ซีรีส์ · ใหม่', en: 'Series · New' },
         progress: 12,
         episodes: 10,
         lastEp: 2,
         colorA: '#16213e',
         colorB: '#fbbf24',
-        synopsis: 'A fictional anthology of cozy rainy-night stories connected by a single late-night neighborhood bookstore.'
+        synopsis: {
+          th: 'ซีรีส์รวมเรื่องสั้นสมมติในคืนฝนพรำ ซึ่งเชื่อมโยงกันผ่านร้านหนังสือเล็กๆ ที่เปิดตลอดคืนในย่านเงียบสงบ',
+          en: 'A fictional anthology of cozy rainy-night stories connected by a single late-night neighborhood bookstore.'
+        }
       }
     ];
+
+    let currentLang = 'th';
+    let currentFilter = 'all';
+    let activeItem = null;
 
     function buildPosterSvg(item, idx) {
       return `
@@ -909,17 +1250,21 @@
     const modalTitle = document.getElementById('modalTitle');
     const modalBadge = document.getElementById('modalBadge');
     const modalSynopsis = document.getElementById('modalSynopsis');
+    const modalEpLabel = document.getElementById('modalEpLabel');
     const modalEpisodes = document.getElementById('modalEpisodes');
 
     function openDetail(item) {
-      modalBadge.textContent = `${item.tag} · ${item.year}`;
+      activeItem = item;
+      const t = I18N[currentLang];
+      modalBadge.textContent = `${item.tag[currentLang]} · ${item.year}`;
       modalTitle.textContent = item.title;
-      modalSynopsis.textContent = item.synopsis;
+      modalSynopsis.textContent = item.synopsis[currentLang];
+      modalEpLabel.textContent = t.modal_ep_label;
       modalEpisodes.innerHTML = '';
       for (let i = 1; i <= item.episodes; i += 1) {
         const btn = document.createElement('div');
         btn.className = 'ep-btn' + (i === item.lastEp ? ' active' : '');
-        btn.textContent = item.type === 'movie' ? 'Play Movie' : `EP ${i}`;
+        btn.textContent = item.type === 'movie' ? t.modal_play_movie : `EP ${i}`;
         modalEpisodes.appendChild(btn);
       }
       modal.classList.add('open');
@@ -929,18 +1274,21 @@
       const items = filter === 'all' ? MOCK_CATALOG : MOCK_CATALOG.filter((x) => x.type === filter);
       grid.innerHTML = '';
       items.forEach((item, idx) => {
+        const metaText = item.type === 'series'
+          ? (currentLang === 'th' ? `${item.year} · ${item.episodes} ตอน` : `${item.year} · ${item.episodes} Episodes`)
+          : (currentLang === 'th' ? `${item.year} · ภาพยนตร์` : `${item.year} · Feature`);
         const card = document.createElement('button');
         card.type = 'button';
         card.className = 'poster-card';
         card.innerHTML = `
           <div class="poster-art">
             ${buildPosterSvg(item, idx)}
-            <span class="poster-tag">${item.tag}</span>
+            <span class="poster-tag">${item.tag[currentLang]}</span>
           </div>
           ${item.progress > 0 ? `<div class="progress-track"><div class="progress-fill" style="width:${item.progress}%"></div></div>` : ''}
           <div class="poster-info">
             <div class="poster-title">${item.title}</div>
-            <div class="poster-meta">${item.year} · ${item.type === 'series' ? `${item.episodes} Episodes` : 'Feature'}</div>
+            <div class="poster-meta">${metaText}</div>
           </div>
         `;
         card.addEventListener('click', () => openDetail(item));
@@ -948,11 +1296,42 @@
       });
     }
 
+    function applyLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'th';
+      document.documentElement.lang = currentLang;
+      const dict = I18N[currentLang];
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) el.textContent = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-html');
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+
+      document.getElementById('btnLangTh').classList.toggle('active', currentLang === 'th');
+      document.getElementById('btnLangEn').classList.toggle('active', currentLang === 'en');
+
+      renderCatalog(currentFilter);
+      if (modal.classList.contains('open') && activeItem) openDetail(activeItem);
+      try { localStorage.setItem('fmh_showcase_lang', currentLang); } catch (_) {}
+    }
+
+    document.getElementById('btnLangTh').addEventListener('click', () => applyLanguage('th'));
+    document.getElementById('btnLangEn').addEventListener('click', () => applyLanguage('en'));
+
+    document.getElementById('demoLinkBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      alert(I18N[currentLang].demo_alert);
+    });
+
     document.querySelectorAll('.tab').forEach((tab) => {
       tab.addEventListener('click', () => {
         document.querySelectorAll('.tab').forEach((t) => t.classList.remove('active'));
         tab.classList.add('active');
-        renderCatalog(tab.dataset.filter);
+        currentFilter = tab.dataset.filter;
+        renderCatalog(currentFilter);
       });
     });
 
@@ -964,7 +1343,12 @@
       if (e.key === 'Escape') modal.classList.remove('open');
     });
 
-    renderCatalog('all');
+    let savedLang = 'th';
+    try {
+      const stored = localStorage.getItem('fmh_showcase_lang');
+      if (stored === 'en' || stored === 'th') savedLang = stored;
+    } catch (_) {}
+    applyLanguage(savedLang);
   </script>
 </body>
 </html>
