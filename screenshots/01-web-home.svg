@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Thai', sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b0e16"/>
+      <stop offset="100%" stop-color="#07090e"/>
+    </linearGradient>
+    <linearGradient id="heroBg" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#0a0d14" stop-opacity="0.98"/>
+      <stop offset="52%" stop-color="#141827" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#3b1220" stop-opacity="0.55"/>
+    </linearGradient>
+    <radialGradient id="heroGlow" cx="78%" cy="38%" r="42%">
+      <stop offset="0%" stop-color="#e50914" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0b0e16" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="card1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d3557"/><stop offset="100%" stop-color="#0b0e16"/>
+    </linearGradient>
+    <linearGradient id="card2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4a1e2e"/><stop offset="100%" stop-color="#0b0e16"/>
+    </linearGradient>
+    <linearGradient id="card3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b2239"/><stop offset="100%" stop-color="#0b0e16"/>
+    </linearGradient>
+    <linearGradient id="card4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1b4332"/><stop offset="100%" stop-color="#0b0e16"/>
+    </linearGradient>
+    <linearGradient id="card5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2b2d42"/><stop offset="100%" stop-color="#0b0e16"/>
+    </linearGradient>
+    <linearGradient id="card6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#232946"/><stop offset="100%" stop-color="#0b0e16"/>
+    </linearGradient>
+    <clipPath id="heroClip"><rect x="40" y="76" width="1200" height="318" rx="18"/></clipPath>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="720" fill="url(#bg)"/>
+
+  <!-- Top Navbar -->
+  <rect x="0" y="0" width="1280" height="58" fill="#090c12" fill-opacity="0.95"/>
+  <line x1="0" y1="58" x2="1280" y2="58" stroke="#ffffff" stroke-opacity="0.08"/>
+  <rect x="40" y="15" width="28" height="28" rx="7" fill="#e50914"/>
+  <text x="54" y="34" fill="#ffffff" font-size="16" font-weight="900" text-anchor="middle">F</text>
+  <text x="80" y="35" fill="#f3f5f8" font-size="17" font-weight="800">Family Movie Hub</text>
+
+  <text x="275" y="34" fill="#ffffff" font-size="13" font-weight="700">Home</text>
+  <text x="340" y="34" fill="#9aa3b2" font-size="13" font-weight="500">Series</text>
+  <text x="405" y="34" fill="#9aa3b2" font-size="13" font-weight="500">Movies</text>
+  <text x="475" y="34" fill="#9aa3b2" font-size="13" font-weight="500">Shortcuts</text>
+
+  <rect x="1030" y="15" width="126" height="28" rx="14" fill="#171d29" stroke="#ffffff" stroke-opacity="0.12"/>
+  <text x="1050" y="33" fill="#9aa3b2" font-size="12">Search titles...</text>
+  <rect x="1172" y="15" width="68" height="28" rx="14" fill="#1d2433" stroke="#ffffff" stroke-opacity="0.15"/>
+  <text x="1206" y="33" fill="#e5e7eb" font-size="11" font-weight="700" text-anchor="middle">ADMIN</text>
+
+  <!-- Hero Banner -->
+  <g clip-path="url(#heroClip)">
+    <rect x="40" y="76" width="1200" height="318" fill="#101522"/>
+    <!-- Decorative abstract twilight art on right -->
+    <circle cx="990" cy="190" r="145" fill="#e50914" fill-opacity="0.22"/>
+    <circle cx="1070" cy="255" r="120" fill="#38bdf8" fill-opacity="0.14"/>
+    <path d="M580 394 Q820 265 1040 310 T1260 270 L1260 394 Z" fill="#0d121d"/>
+    <path d="M680 394 Q920 310 1240 350 L1240 394 Z" fill="#080b12"/>
+    <rect x="975" y="198" width="10" height="90" rx="2" fill="#dbeafe" fill-opacity="0.18"/>
+    <circle cx="980" cy="194" r="7" fill="#fbbf24" fill-opacity="0.7"/>
+    <rect x="40" y="76" width="1200" height="318" fill="url(#heroGlow)"/>
+    <rect x="40" y="76" width="1200" height="318" fill="url(#heroBg)"/>
+
+    <rect x="82" y="114" width="142" height="24" rx="12" fill="#e50914" fill-opacity="0.18" stroke="#e50914" stroke-opacity="0.5"/>
+    <text x="153" y="130" fill="#ff7a80" font-size="11" font-weight="800" text-anchor="middle" letter-spacing="1">MOCK FEATURED</text>
+
+    <text x="82" y="186" fill="#ffffff" font-size="44" font-weight="800" letter-spacing="-1">Midnight Harbor</text>
+    <text x="82" y="218" fill="#cbd5e1" font-size="15">2025  ·  Series  ·  8 Episodes  ·  Thai Dub / Sub  ·  1080p HLS</text>
+    <text x="82" y="248" fill="#9aa3b2" font-size="14">A quiet coastal mystery where a retired radio operator captures an unexplained midnight signal.</text>
+    <text x="82" y="269" fill="#9aa3b2" font-size="14">Fiction-only demo entry created for portfolio preview.</text>
+
+    <!-- Progress bar inside hero -->
+    <rect x="82" y="290" width="240" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.16"/>
+    <rect x="82" y="290" width="156" height="5" rx="2.5" fill="#e50914"/>
+    <text x="334" y="296" fill="#cbd5e1" font-size="12">EP 5 · 14m left</text>
+
+    <!-- Hero CTAs -->
+    <rect x="82" y="316" width="164" height="44" rx="10" fill="#e50914"/>
+    <text x="164" y="343" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">▶  Continue EP 5</text>
+
+    <rect x="260" y="316" width="136" height="44" rx="10" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.22"/>
+    <text x="328" y="343" fill="#f3f5f8" font-size="14" font-weight="700" text-anchor="middle">Details &amp; EPs</text>
+  </g>
+  <rect x="40" y="76" width="1200" height="318" rx="18" fill="none" stroke="#ffffff" stroke-opacity="0.12"/>
+
+  <!-- Section Title -->
+  <text x="40" y="432" fill="#f3f5f8" font-size="19" font-weight="800">Continue Watching</text>
+  <text x="1240" y="432" fill="#9aa3b2" font-size="12" text-anchor="end">DEMO CATALOG (MOCK DATA)</text>
+
+  <!-- 6 Poster Cards -->
+  <!-- Card 1 -->
+  <g transform="translate(40,450)">
+    <rect width="184" height="232" rx="12" fill="url(#card1)" stroke="#ffffff" stroke-opacity="0.12"/>
+    <circle cx="132" cy="68" r="44" fill="#e50914" fill-opacity="0.24"/>
+    <path d="M0 155 Q92 125 184 150 L184 232 L0 232 Z" fill="#080b12" fill-opacity="0.65"/>
+    <rect x="12" y="12" width="70" height="20" rx="5" fill="#080a0f" fill-opacity="0.72"/>
+    <text x="47" y="26" fill="#e5e7eb" font-size="10" font-weight="700" text-anchor="middle">EP 5 / 8</text>
+    <rect x="0" y="168" width="184" height="4" fill="#ffffff" fill-opacity="0.14"/>
+    <rect x="0" y="168" width="124" height="4" fill="#e50914"/>
+    <text x="14" y="198" fill="#ffffff" font-size="14" font-weight="700">Midnight Harbor</text>
+    <text x="14" y="216" fill="#9aa3b2" font-size="11">Thai Dub · 68%</text>
+  </g>
+
+  <!-- Card 2 -->
+  <g transform="translate(243,450)">
+    <rect width="184" height="232" rx="12" fill="url(#card2)" stroke="#ffffff" stroke-opacity="0.12"/>
+    <circle cx="118" cy="76" r="42" fill="#f4a261" fill-opacity="0.3"/>
+    <path d="M0 155 Q92 135 184 158 L184 232 L0 232 Z" fill="#080b12" fill-opacity="0.65"/>
+    <rect x="12" y="12" width="58" height="20" rx="5" fill="#080a0f" fill-opacity="0.72"/>
+    <text x="41" y="26" fill="#e5e7eb" font-size="10" font-weight="700" text-anchor="middle">MOVIE</text>
+    <rect x="0" y="168" width="184" height="4" fill="#ffffff" fill-opacity="0.14"/>
+    <rect x="0" y="168" width="76" height="4" fill="#e50914"/>
+    <text x="14" y="198" fill="#ffffff" font-size="14" font-weight="700">Paper Lanterns</text>
+    <text x="14" y="216" fill="#9aa3b2" font-size="11">Thai Sub · 42%</text>
+  </g>
+
+  <!-- Card 3 -->
+  <g transform="translate(446,450)">
+    <rect width="184" height="232" rx="12" fill="url(#card3)" stroke="#ffffff" stroke-opacity="0.12"/>
+    <circle cx="92" cy="84" r="46" fill="#38bdf8" fill-opacity="0.22"/>
+    <circle cx="92" cy="84" r="22" fill="none" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2"/>
+    <path d="M0 155 Q92 140 184 155 L184 232 L0 232 Z" fill="#080b12" fill-opacity="0.65"/>
+    <rect x="12" y="12" width="60" height="20" rx="5" fill="#080a0f" fill-opacity="0.72"/>
+    <text x="42" y="26" fill="#e5e7eb" font-size="10" font-weight="700" text-anchor="middle">4K HLS</text>
+    <rect x="0" y="168" width="184" height="4" fill="#ffffff" fill-opacity="0.14"/>
+    <rect x="0" y="168" width="44" height="4" fill="#e50914"/>
+    <text x="14" y="198" fill="#ffffff" font-size="14" font-weight="700">Orbit 09</text>
+    <text x="14" y="216" fill="#9aa3b2" font-size="11">Sci-Fi · 24%</text>
+  </g>
+
+  <!-- Card 4 -->
+  <g transform="translate(649,450)">
+    <rect width="184" height="232" rx="12" fill="url(#card4)" stroke="#ffffff" stroke-opacity="0.12"/>
+    <circle cx="132" cy="70" r="42" fill="#52b788" fill-opacity="0.24"/>
+    <path d="M0 155 Q92 128 184 155 L184 232 L0 232 Z" fill="#080b12" fill-opacity="0.65"/>
+    <rect x="12" y="12" width="70" height="20" rx="5" fill="#080a0f" fill-opacity="0.72"/>
+    <text x="47" y="26" fill="#e5e7eb" font-size="10" font-weight="700" text-anchor="middle">EP 5 / 6</text>
+    <rect x="0" y="168" width="184" height="4" fill="#ffffff" fill-opacity="0.14"/>
+    <rect x="0" y="168" width="154" height="4" fill="#e50914"/>
+    <text x="14" y="198" fill="#ffffff" font-size="14" font-weight="700">The Quiet Kitchen</text>
+    <text x="14" y="216" fill="#9aa3b2" font-size="11">Cozy · 85%</text>
+  </g>
+
+  <!-- Card 5 -->
+  <g transform="translate(852,450)">
+    <rect width="184" height="232" rx="12" fill="url(#card5)" stroke="#ffffff" stroke-opacity="0.12"/>
+    <circle cx="72" cy="76" r="42" fill="#a78bfa" fill-opacity="0.24"/>
+    <path d="M0 155 Q92 132 184 152 L184 232 L0 232 Z" fill="#080b12" fill-opacity="0.65"/>
+    <rect x="12" y="12" width="58" height="20" rx="5" fill="#080a0f" fill-opacity="0.72"/>
+    <text x="41" y="26" fill="#e5e7eb" font-size="10" font-weight="700" text-anchor="middle">MOVIE</text>
+    <rect x="0" y="168" width="184" height="4" fill="#ffffff" fill-opacity="0.14"/>
+    <rect x="0" y="168" width="54" height="4" fill="#e50914"/>
+    <text x="14" y="198" fill="#ffffff" font-size="14" font-weight="700">Coastal Express</text>
+    <text x="14" y="216" fill="#9aa3b2" font-size="11">Thai Dub · 29%</text>
+  </g>
+
+  <!-- Card 6 -->
+  <g transform="translate(1056,450)">
+    <rect width="184" height="232" rx="12" fill="url(#card6)" stroke="#ffffff" stroke-opacity="0.12"/>
+    <circle cx="120" cy="68" r="42" fill="#fbbf24" fill-opacity="0.22"/>
+    <path d="M0 155 Q92 136 184 156 L184 232 L0 232 Z" fill="#080b12" fill-opacity="0.65"/>
+    <rect x="12" y="12" width="60" height="20" rx="5" fill="#080a0f" fill-opacity="0.72"/>
+    <text x="42" y="26" fill="#e5e7eb" font-size="10" font-weight="700" text-anchor="middle">NEW</text>
+    <rect x="0" y="168" width="184" height="4" fill="#ffffff" fill-opacity="0.14"/>
+    <rect x="0" y="168" width="24" height="4" fill="#e50914"/>
+    <text x="14" y="198" fill="#ffffff" font-size="14" font-weight="700">Echoes of Rain</text>
+    <text x="14" y="216" fill="#9aa3b2" font-size="11">EP 2 / 10 · 12%</text>
+  </g>
+</svg>
