@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family Movie Hub — Portfolio Case Study</title>
+  <meta name="description" content="Private, ad-free, cross-platform family streaming hub built with React/TS PWA, Cloudflare Workers, Backblaze B2 Private Proxy, Supabase, and Kotlin Android TV (Media3)." />
+  <style>
+    :root {
+      --bg: #080a0f;
+      --bg-elevated: #10141d;
+      --bg-card: #151a26;
+      --bg-card-hover: #1c2333;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f3f5f8;
+      --text-muted: #9aa3b2;
+      --text-dim: #6f7889;
+      --accent: #e50914;
+      --accent-soft: rgba(229, 9, 20, 0.16);
+      --accent-glow: rgba(229, 9, 20, 0.35);
+      --cyan: #38bdf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --violet: #a78bfa;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --max-w: 1180px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", "Kanit", "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background:
+        radial-gradient(1200px 600px at 80% -10%, rgba(229, 9, 20, 0.13), transparent 60%),
+        radial-gradient(900px 500px at 10% 10%, rgba(56, 189, 248, 0.07), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img, svg { display: block; max-width: 100%; }
+
+    .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+    /* Navbar */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(8, 10, 15, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800; letter-spacing: -0.02em; font-size: 1.05rem;
+    }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: linear-gradient(135deg, #ff2a34, #a5060e);
+      display: grid; place-items: center;
+      box-shadow: 0 0 20px var(--accent-glow);
+      font-size: 0.9rem; font-weight: 900;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 22px;
+      font-size: 0.9rem; color: var(--text-muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .badge-mock {
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: var(--amber);
+      white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 40px;
+    }
+    .hero-card {
+      position: relative; overflow: hidden;
+      border-radius: 22px;
+      border: 1px solid var(--border-strong);
+      background:
+        linear-gradient(90deg, rgba(8, 10, 15, 0.96) 0%, rgba(12, 16, 26, 0.86) 52%, rgba(12, 16, 26, 0.38) 100%),
+        radial-gradient(circle at 78% 40%, rgba(229, 9, 20, 0.38), transparent 45%),
+        radial-gradient(circle at 65% 75%, rgba(56, 189, 248, 0.22), transparent 45%),
+        linear-gradient(135deg, #101420 0%, #1a1220 55%, #0c1220 100%);
+      padding: 56px 48px;
+      box-shadow: var(--shadow);
+    }
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #ff6b72; margin-bottom: 14px;
+    }
+    .hero-kicker::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.2vw, 3.25rem);
+      line-height: 1.12; letter-spacing: -0.03em; font-weight: 800;
+      max-width: 720px; margin-bottom: 14px;
+    }
+    .hero-th {
+      font-size: 1rem; color: #d5dce7; max-width: 680px; margin-bottom: 12px;
+    }
+    .hero-sub {
+      font-size: 1rem; color: var(--text-muted); max-width: 660px; margin-bottom: 26px;
+    }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px;
+    }
+    .pill {
+      font-size: 0.78rem; font-weight: 600; color: #d9e0ec;
+      padding: 5px 12px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 10px; font-weight: 700; font-size: 0.92rem;
+      border: 1px solid transparent; cursor: pointer; transition: 0.18s ease;
+    }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+      box-shadow: 0 8px 24px rgba(229, 9, 20, 0.35);
+    }
+    .btn-primary:hover { background: #ff1a25; transform: translateY(-1px); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.07); color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); transform: translateY(-1px); }
+
+    /* Stats strip */
+    .stats {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+      margin-top: 18px;
+    }
+    .stat {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+    }
+    .stat-value { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
+    .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* Sections */
+    section { padding: 56px 0 0; }
+    .section-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 16px; margin-bottom: 22px; flex-wrap: wrap;
+    }
+    .section-head h2 {
+      font-size: 1.55rem; font-weight: 800; letter-spacing: -0.02em;
+    }
+    .section-head p { color: var(--text-muted); font-size: 0.92rem; max-width: 620px; }
+
+    /* Filter tabs */
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab {
+      padding: 7px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+      background: var(--bg-elevated); color: var(--text-muted);
+      border: 1px solid var(--border); cursor: pointer; transition: 0.15s ease;
+    }
+    .tab:hover { color: var(--text); border-color: var(--border-strong); }
+    .tab.active {
+      background: var(--text); color: #080a0f; border-color: var(--text);
+    }
+
+    /* Mock Catalog Grid */
+    .catalog-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 16px;
+    }
+    .poster-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden; cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      text-align: left; color: inherit;
+    }
+    .poster-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+    }
+    .poster-art {
+      position: relative; aspect-ratio: 2 / 3; overflow: hidden;
+      display: flex; align-items: flex-end; padding: 14px;
+    }
+    .poster-art svg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+    }
+    .poster-tag {
+      position: relative; z-index: 2;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em;
+      padding: 3px 8px; border-radius: 6px;
+      background: rgba(8, 10, 15, 0.72); border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+    }
+    .progress-track {
+      height: 3px; background: rgba(255, 255, 255, 0.14); width: 100%;
+    }
+    .progress-fill { height: 100%; background: var(--accent); }
+    .poster-info { padding: 12px 13px 14px; }
+    .poster-title { font-size: 0.92rem; font-weight: 700; line-height: 1.3; }
+    .poster-meta { font-size: 0.76rem; color: var(--text-muted); margin-top: 4px; }
+
+    /* Screenshots Placeholders */
+    .shots-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;
+    }
+    .shot-slot {
+      border-radius: var(--radius);
+      border: 1.5px dashed rgba(255, 255, 255, 0.22);
+      background: linear-gradient(160deg, rgba(21, 26, 38, 0.9), rgba(13, 17, 25, 0.95));
+      overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .shot-frame {
+      aspect-ratio: 16 / 9;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 24px; gap: 10px;
+      background:
+        repeating-linear-gradient(-45deg, rgba(255,255,255,0.015), rgba(255,255,255,0.015) 12px, transparent 12px, transparent 24px);
+    }
+    .shot-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: grid; place-items: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+    }
+    .shot-slot code {
+      font-family: var(--mono); font-size: 0.74rem; color: var(--cyan);
+      background: rgba(56, 189, 248, 0.09);
+      padding: 3px 8px; border-radius: 6px;
+    }
+    .shot-caption {
+      padding: 13px 16px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .shot-caption strong { font-size: 0.92rem; }
+    .shot-caption span { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* Demo Video Placeholder */
+    .video-box {
+      border-radius: 18px;
+      border: 1.5px dashed rgba(229, 9, 20, 0.45);
+      background: linear-gradient(135deg, rgba(229, 9, 20, 0.09), rgba(16, 20, 29, 0.95) 55%);
+      padding: 36px 28px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    }
+    .video-box-left { max-width: 620px; }
+    .video-box h3 { font-size: 1.25rem; margin-bottom: 6px; }
+    .video-box p { color: var(--text-muted); font-size: 0.9rem; }
+    .video-box code {
+      font-family: var(--mono); font-size: 0.78rem; color: var(--amber);
+      background: rgba(251, 191, 36, 0.1); padding: 2px 6px; border-radius: 5px;
+    }
+
+    /* Architecture Diagram */
+    .arch-wrap {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      overflow-x: auto;
+    }
+    .arch-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 48px 1.15fr 48px 1.15fr;
+      align-items: center;
+      gap: 8px;
+      min-width: 780px;
+    }
+    .arch-col { display: flex; flex-direction: column; gap: 12px; }
+    .arch-node {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .arch-node .tag {
+      font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+      margin-bottom: 4px; display: inline-block;
+    }
+    .arch-node h4 { font-size: 0.95rem; margin-bottom: 4px; }
+    .arch-node p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.45; }
+    .arch-arrow {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: var(--text-dim); font-size: 0.68rem; text-align: center; gap: 4px;
+    }
+    .arch-footer {
+      margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+      font-size: 0.8rem; color: var(--text-muted);
+    }
+
+    /* Engineering Challenges */
+    .cards-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .eng-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .eng-num {
+      font-family: var(--mono); font-size: 0.75rem; font-weight: 700;
+      color: var(--accent); letter-spacing: 0.06em;
+    }
+    .eng-card h3 { font-size: 1.1rem; line-height: 1.3; }
+    .eng-card p { font-size: 0.88rem; color: var(--text-muted); }
+    .eng-bullets {
+      list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 4px;
+    }
+    .eng-bullets li {
+      font-size: 0.83rem; color: #d5dce7; padding-left: 16px; position: relative;
+    }
+    .eng-bullets li::before {
+      content: "▸"; position: absolute; left: 0; color: var(--emerald);
+    }
+
+    /* Tech Stack */
+    .stack-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px;
+    }
+    .stack-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+    }
+    .stack-card h4 {
+      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.07em;
+      color: var(--text-dim); margin-bottom: 10px;
+    }
+    .stack-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      font-size: 0.78rem; padding: 4px 10px; border-radius: 7px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border);
+      color: #e2e8f0;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(4, 6, 10, 0.78);
+      backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 540px;
+      background: #121722; border: 1px solid var(--border-strong);
+      border-radius: 18px; overflow: hidden; box-shadow: var(--shadow);
+    }
+    .modal-head {
+      padding: 20px 22px 14px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    }
+    .modal-close {
+      background: rgba(255,255,255,0.08); border: none; color: var(--text);
+      width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 1.1rem;
+    }
+    .modal-body { padding: 18px 22px 22px; }
+    .modal-body p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 14px; }
+    .ep-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .ep-btn {
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      color: var(--text); border-radius: 8px; padding: 9px 6px;
+      font-size: 0.8rem; font-weight: 600; text-align: center;
+    }
+    .ep-btn.active { border-color: var(--accent); background: var(--accent-soft); }
+
+    /* Footer */
+    footer {
+      margin-top: 72px;
+      padding: 28px 0 48px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+    .footer-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-card { padding: 36px 26px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .shots-grid, .cards-2 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 520px) {
+      .container { padding: 0 16px; }
+      .hero { padding-top: 32px; }
+      .stats { grid-template-columns: 1fr; }
+      .ep-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">F</span>
+        <span>Family Movie Hub</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#preview">Mock Catalog</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#engineering">Engineering</a>
+        <a href="#stack">Tech Stack</a>
+      </nav>
+      <span class="badge-mock">Mock Data Only</span>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero" style="padding-top: 34px;">
+      <div class="hero-card">
+        <div class="hero-kicker">Full-Stack &amp; Android TV Portfolio Case Study</div>
+        <h1>Private Streaming Hub Built for Zero Cost &amp; Living-Room TV</h1>
+        <p class="hero-th">
+          แพลตฟอร์มสตรีมมิงส่วนตัวไร้โฆษณาสำหรับครอบครัว รองรับทั้ง Web PWA (React/TypeScript) และแอป Native Android TV (Kotlin + Media3) ทำงานบนโครงสร้าง Free Tier พร้อมระบบ Signed Proxy สำหรับไฟล์วิดีโอส่วนตัว
+        </p>
+        <p class="hero-sub">
+          An ad-free family media catalog and launcher spanning mobile web, desktop PWA, and Android TV 9/14 boxes — engineered with private object storage signing, strict RLS security, low-RAM TV optimizations, and automated CI builds.
+        </p>
+        <div class="hero-meta">
+          <span class="pill">React 18 + TypeScript + PWA</span>
+          <span class="pill">Cloudflare Workers</span>
+          <span class="pill">Backblaze B2 Signed Proxy</span>
+          <span class="pill">Supabase Auth &amp; PostgREST</span>
+          <span class="pill">Kotlin Android TV + Media3</span>
+          <span class="pill">GitHub Actions CI</span>
+        </div>
+        <div class="hero-actions">
+          <a href="#demo-video" class="btn btn-primary">▶ Demo Video Slot</a>
+          <a href="#architecture" class="btn btn-ghost">Explore Architecture</a>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-value">2 Platforms</div>
+          <div class="stat-label">Web PWA + Native Android TV APK</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">$0 / mo</div>
+          <div class="stat-label">Designed within Free Tier limits</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">12h / 4h</div>
+          <div class="stat-label">B2 Auth Cache / Signed URL TTL</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">API 24 → 34</div>
+          <div class="stat-label">Single APK (Android 9 &amp; 14 TV boxes)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mock Streaming Catalog Preview -->
+    <section id="preview">
+      <div class="section-head">
+        <div>
+          <h2>Interactive UI Preview (Fictional Demo Data)</h2>
+          <p>Click any fictional card below to inspect the episode selector &amp; continue-watching flow. No external APIs or real media assets are loaded.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Filter mock catalog">
+          <button class="tab active" data-filter="all">All</button>
+          <button class="tab" data-filter="movie">Movies</button>
+          <button class="tab" data-filter="series">Series</button>
+        </div>
+      </div>
+      <div class="catalog-grid" id="catalogGrid"></div>
+    </section>
+
+    <!-- Screenshot Placeholders -->
+    <section id="screenshots">
+      <div class="section-head">
+        <div>
+          <h2>App Screenshots (Replace With Real Captures)</h2>
+          <p>Drop 3–4 real screenshots into <code>portfolio-showcase/screenshots/</code> and replace the placeholder boxes below with <code>&lt;img src="./screenshots/..." /&gt;</code>.</p>
+        </div>
+      </div>
+      <div class="shots-grid">
+        <!-- SLOT 1: Replace inner .shot-frame with <img src="./screenshots/01-web-home.png" alt="Web PWA Home Catalog" style="width:100%;height:100%;object-fit:cover;" /> -->
+        <div class="shot-slot">
+          <div class="shot-frame">
+            <div class="shot-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            </div>
+            <strong>Placeholder 01 — Web PWA Home</strong>
+            <code>./screenshots/01-web-home.png</code>
+          </div>
+          <div class="shot-caption">
+            <strong>Home Catalog &amp; Continue Watching</strong>
+            <span>iPad / Desktop Web</span>
+          </div>
+        </div>
+
+        <!-- SLOT 2: Replace inner .shot-frame with <img src="./screenshots/02-player-ui.png" alt="Video Player UI" style="width:100%;height:100%;object-fit:cover;" /> -->
+        <div class="shot-slot">
+          <div class="shot-frame">
+            <div class="shot-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </div>
+            <strong>Placeholder 02 — Watch Player</strong>
+            <code>./screenshots/02-player-ui.png</code>
+          </div>
+          <div class="shot-caption">
+            <strong>Custom Controls, Skip 10s &amp; HLS</strong>
+            <span>Web &amp; Mobile Player</span>
+          </div>
+        </div>
+
+        <!-- SLOT 3: Replace inner .shot-frame with <img src="./screenshots/03-admin-b2.png" alt="Admin Console and B2 Picker" style="width:100%;height:100%;object-fit:cover;" /> -->
+        <div class="shot-slot">
+          <div class="shot-frame">
+            <div class="shot-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </div>
+            <strong>Placeholder 03 — Admin Console</strong>
+            <code>./screenshots/03-admin-b2.png</code>
+          </div>
+          <div class="shot-caption">
+            <strong>Role-Gated CRUD &amp; B2 File Picker</strong>
+            <span>Blur private titles before upload</span>
+          </div>
+        </div>
+
+        <!-- SLOT 4: Replace inner .shot-frame with <img src="./screenshots/04-android-tv.png" alt="Android TV Native App" style="width:100%;height:100%;object-fit:cover;" /> -->
+        <div class="shot-slot">
+          <div class="shot-frame">
+            <div class="shot-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>
+            </div>
+            <strong>Placeholder 04 — Android TV App</strong>
+            <code>./screenshots/04-android-tv.png</code>
+          </div>
+          <div class="shot-caption">
+            <strong>Kotlin + Media3 D-Pad TV Interface</strong>
+            <span>Android 9 &amp; 14 TV Boxes</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo Video Placeholder -->
+    <section id="demo-video">
+      <div class="video-box">
+        <div class="video-box-left">
+          <h3>Demo Video Walkthrough (Coming Soon)</h3>
+          <p>
+            Insert your unlisted YouTube, Loom, or MP4 walkthrough link here by updating the button URL in <code>portfolio-showcase/index.html</code> (recommended: 60–90s showing Web PWA → TV resume sync → B2 signed playback).
+          </p>
+        </div>
+        <!-- Replace href="#" with your real demo video URL -->
+        <a href="#demo-video" class="btn btn-primary" id="demoLinkBtn" onclick="alert('Replace this button href with your real demo video URL (e.g. unlisted YouTube or Loom link).'); return false;">
+          ▶ Add Demo Video Link
+        </a>
+      </div>
+    </section>
+
+    <!-- Architecture Diagram -->
+    <section id="architecture">
+      <div class="section-head">
+        <div>
+          <h2>System Architecture</h2>
+          <p>Zero-trust separation between clients, edge signing proxy, private object storage, and row-level-secured database.</p>
+        </div>
+      </div>
+      <div class="arch-wrap">
+        <div class="arch-grid">
+          <div class="arch-col">
+            <div class="arch-node">
+              <span class="tag" style="color: var(--cyan);">Client · Web</span>
+              <h4>React 18 + TS PWA</h4>
+              <p>Vite, Tailwind, hls.js, YouTube IFrame API. Served from Cloudflare Workers static assets binding.</p>
+            </div>
+            <div class="arch-node">
+              <span class="tag" style="color: var(--violet);">Client · Living Room</span>
+              <h4>Kotlin Android TV</h4>
+              <p>Media3 ExoPlayer, Coil (RGB_565 / 10% RAM), hardened YouTube WebView, D-Pad navigation.</p>
+            </div>
+          </div>
+
+          <div class="arch-arrow">
+            <span>JWT</span>
+            <span style="font-size:1.1rem;">⇄</span>
+            <span>JSON</span>
+          </div>
+
+          <div class="arch-col">
+            <div class="arch-node">
+              <span class="tag" style="color: var(--amber);">Edge · Proxy</span>
+              <h4>Cloudflare Worker</h4>
+              <p>Verifies Supabase Bearer JWT, blocks path traversal, caches B2 auth (12h), mints 4h signed URLs.</p>
+            </div>
+            <div class="arch-node">
+              <span class="tag" style="color: var(--emerald);">Backend · Auth &amp; DB</span>
+              <h4>Supabase Free</h4>
+              <p>Auth + PostgREST + PostgreSQL. Explicit GRANTs to <code>authenticated</code> only; zero <code>anon</code> access.</p>
+            </div>
+          </div>
+
+          <div class="arch-arrow">
+            <span>Signed</span>
+            <span style="font-size:1.1rem;">⇄</span>
+            <span>API v4</span>
+          </div>
+
+          <div class="arch-col">
+            <div class="arch-node">
+              <span class="tag" style="color: #ff6b72;">Storage · Private</span>
+              <h4>Backblaze B2 Bucket</h4>
+              <p>Private bucket never exposed directly. Clients stream range requests with short-lived auth tokens.</p>
+            </div>
+            <div class="arch-node">
+              <span class="tag" style="color: var(--text-muted);">CI/CD · Automation</span>
+              <h4>GitHub Actions</h4>
+              <p>Builds Android TV debug APK (JDK 17 / Gradle 8.7) &amp; runs Supabase keep-alive ping every 3 days.</p>
+            </div>
+          </div>
+        </div>
+        <div class="arch-footer">
+          <span>Security boundary: B2 keys &amp; bucket identifiers live exclusively in Worker secrets — never in Web bundles or APKs.</span>
+          <span>Optional enrichment: TMDB API for metadata/cast/logo lookup.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Deep Dive -->
+    <section id="engineering">
+      <div class="section-head">
+        <div>
+          <h2>4 Technical Challenges Solved</h2>
+          <p>Real production constraints encountered while shipping across web browsers, private cloud storage, and low-RAM TV hardware.</p>
+        </div>
+      </div>
+      <div class="cards-2">
+        <article class="eng-card">
+          <div class="eng-num">01 / SECURITY &amp; EDGE</div>
+          <h3>Private B2 Signed Proxy</h3>
+          <p>Keeping self-hosted videos private in Backblaze B2 without shipping storage credentials to browsers or Android TV APKs.</p>
+          <ul class="eng-bullets">
+            <li>Cloudflare Worker validates caller's Supabase Bearer JWT via <code>/auth/v1/user</code> on every sign/list request.</li>
+            <li>Blocks path traversal (<code>..</code>, leading <code>/</code>, <code>\</code>, <code>?</code>, <code>#</code>, control chars).</li>
+            <li>Caches B2 account auth for 12h with automatic 401 refresh; issues 4h download tokens cached client-side.</li>
+          </ul>
+        </article>
+
+        <article class="eng-card">
+          <div class="eng-num">02 / MEDIA &amp; TV UX</div>
+          <h3>Same-Origin YouTube Reuse &amp; Ad-Guard</h3>
+          <p>Embedding YouTube reliably inside an Android TV WebView without focus hijacking, redirects, or repeated Chromium teardown.</p>
+          <ul class="eng-bullets">
+            <li>Loads player HTML via <code>loadDataWithBaseURL</code> anchored to the app's own origin.</li>
+            <li>Reuses the live <code>YT.Player</code> instance via <code>loadVideoById()</code> on consecutive YouTube episodes.</li>
+            <li>Locks D-Pad focus with <code>FOCUS_BLOCK_DESCENDANTS</code>, blocks external navigation, and debounces remote seeks.</li>
+          </ul>
+        </article>
+
+        <article class="eng-card">
+          <div class="eng-num">03 / PERFORMANCE</div>
+          <h3>Android TV 9 Memory Optimization</h3>
+          <p>Delivering smooth scrolling and instant Back navigation on an older Android 9 TV box alongside Android 14 in a single APK.</p>
+          <ul class="eng-bullets">
+            <li>Built with lightweight XML Views (zero Compose overhead) targeting API 24 → 34.</li>
+            <li>Tuned Coil image loader: 10% RAM cap, <code>RGB_565</code> bitmaps (50% less RAM), and 40 MB bounded disk cache.</li>
+            <li>Flushes final watch progress on an app-scoped coroutine (<code>appScope</code>) so Back closes the player instantly.</li>
+          </ul>
+        </article>
+
+        <article class="eng-card">
+          <div class="eng-num">04 / DATA INTEGRITY</div>
+          <h3>Safe GET → PATCH/POST Progress Sync</h3>
+          <p>Preventing duplicate movie progress rows when PostgreSQL uses partial unique indexes incompatible with standard upsert.</p>
+          <ul class="eng-bullets">
+            <li>Two partial unique indexes: movies (<code>episode_id IS NULL</code>) and series (<code>episode_id IS NOT NULL</code>).</li>
+            <li>Explicit <code>GET → PATCH/POST</code> sync in both TypeScript and Kotlin instead of <code>.upsert(onConflict)</code>.</li>
+            <li>Serialized with a coroutine <code>Mutex</code> on Android TV to eliminate race conditions during rapid seeking or exit.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section id="stack">
+      <div class="section-head">
+        <div>
+          <h2>Tech Stack</h2>
+          <p>Pragmatic, minimal-dependency choices optimized for maintainability and zero monthly hosting cost.</p>
+        </div>
+      </div>
+      <div class="stack-grid">
+        <div class="stack-card">
+          <h4>Frontend PWA</h4>
+          <div class="stack-list">
+            <span class="chip">React 18</span>
+            <span class="chip">TypeScript</span>
+            <span class="chip">Vite</span>
+            <span class="chip">Tailwind CSS</span>
+            <span class="chip">hls.js</span>
+          </div>
+        </div>
+        <div class="stack-card">
+          <h4>Edge &amp; Storage</h4>
+          <div class="stack-list">
+            <span class="chip">Cloudflare Workers</span>
+            <span class="chip">Static Assets</span>
+            <span class="chip">Backblaze B2 v4</span>
+            <span class="chip">Signed URLs</span>
+          </div>
+        </div>
+        <div class="stack-card">
+          <h4>Backend &amp; Auth</h4>
+          <div class="stack-list">
+            <span class="chip">Supabase Auth</span>
+            <span class="chip">PostgREST</span>
+            <span class="chip">PostgreSQL RLS</span>
+            <span class="chip">Partial Indexes</span>
+          </div>
+        </div>
+        <div class="stack-card">
+          <h4>Native Android TV</h4>
+          <div class="stack-list">
+            <span class="chip">Kotlin</span>
+            <span class="chip">Media3 ExoPlayer</span>
+            <span class="chip">OkHttp + Coroutines</span>
+            <span class="chip">Coil</span>
+          </div>
+        </div>
+        <div class="stack-card">
+          <h4>CI/CD &amp; Ops</h4>
+          <div class="stack-list">
+            <span class="chip">GitHub Actions</span>
+            <span class="chip">Gradle 8.7</span>
+            <span class="chip">JDK 17</span>
+            <span class="chip">Keep-Alive Cron</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: var(--text);">Family Movie Hub</strong> · Portfolio Showcase (100% Fictional Mock Data)
+      </div>
+      <div style="display:flex; gap:18px; flex-wrap:wrap;">
+        <span>GitHub: <code>&lt;YOUR_REPO_URL&gt;</code></span>
+        <span>Contact: <code>&lt;YOUR_EMAIL&gt;</code></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mock Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <span class="pill" id="modalBadge" style="margin-bottom:8px; display:inline-block;"></span>
+          <h3 id="modalTitle" style="font-size:1.3rem;"></h3>
+        </div>
+        <button class="modal-close" id="modalClose" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="modalSynopsis"></p>
+        <div style="font-size:0.8rem; color:var(--text-dim); margin-bottom:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">
+          Mock Episode Selector (Demo State)
+        </div>
+        <div class="ep-grid" id="modalEpisodes"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 100% fictional original mock catalog — zero copyrighted titles, zero external calls.
+    const MOCK_CATALOG = [
+      {
+        id: 'midnight-harbor',
+        title: 'Midnight Harbor',
+        type: 'series',
+        year: 2025,
+        tag: 'Series · Thai Dub',
+        progress: 68,
+        episodes: 8,
+        lastEp: 5,
+        colorA: '#1d3557',
+        colorB: '#e63946',
+        synopsis: 'A fictional slow-burn mystery set in a quiet coastal town where a retired radio operator picks up an unexplained midnight broadcast.'
+      },
+      {
+        id: 'paper-lanterns',
+        title: 'Paper Lanterns',
+        type: 'movie',
+        year: 2024,
+        tag: 'Movie · Thai Sub',
+        progress: 42,
+        episodes: 1,
+        lastEp: 1,
+        colorA: '#3d1e2e',
+        colorB: '#f4a261',
+        synopsis: 'An original heartwarming family drama following three siblings who reunite to restore their grandmother’s lantern workshop.'
+      },
+      {
+        id: 'orbit-09',
+        title: 'Orbit 09',
+        type: 'movie',
+        year: 2026,
+        tag: 'Movie · 4K HLS',
+        progress: 0,
+        episodes: 1,
+        lastEp: 1,
+        colorA: '#0b192c',
+        colorB: '#38bdf8',
+        synopsis: 'A fictional sci-fi short feature about an automated relay satellite drifting beyond communication range.'
+      },
+      {
+        id: 'quiet-kitchen',
+        title: 'The Quiet Kitchen',
+        type: 'series',
+        year: 2025,
+        tag: 'Series · Cozy',
+        progress: 85,
+        episodes: 6,
+        lastEp: 5,
+        colorA: '#1b4332',
+        colorB: '#52b788',
+        synopsis: 'A relaxing fictional documentary-style series celebrating simple home-cooked dishes passed down across generations.'
+      },
+      {
+        id: 'coastal-express',
+        title: 'Coastal Express',
+        type: 'movie',
+        year: 2023,
+        tag: 'Movie · Thai Dub',
+        progress: 24,
+        episodes: 1,
+        lastEp: 1,
+        colorA: '#2b2d42',
+        colorB: '#a78bfa',
+        synopsis: 'An imagined cross-country rail journey filmed across misty hills, seaside viaducts, and small mountain stations.'
+      },
+      {
+        id: 'echoes-of-rain',
+        title: 'Echoes of Rain',
+        type: 'series',
+        year: 2026,
+        tag: 'Series · New',
+        progress: 12,
+        episodes: 10,
+        lastEp: 2,
+        colorA: '#16213e',
+        colorB: '#fbbf24',
+        synopsis: 'A fictional anthology of cozy rainy-night stories connected by a single late-night neighborhood bookstore.'
+      }
+    ];
+
+    function buildPosterSvg(item, idx) {
+      return `
+        <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="g${idx}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${item.colorA}" />
+              <stop offset="100%" stop-color="#0b0d14" />
+            </linearGradient>
+            <radialGradient id="r${idx}" cx="75%" cy="22%" r="60%">
+              <stop offset="0%" stop-color="${item.colorB}" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="${item.colorB}" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="200" height="300" fill="url(#g${idx})" />
+          <rect width="200" height="300" fill="url(#r${idx})" />
+          <circle cx="${60 + (idx * 23) % 90}" cy="${90 + (idx * 17) % 60}" r="54" fill="${item.colorB}" fill-opacity="0.12" />
+          <path d="M0 230 Q100 ${190 + (idx * 9) % 30} 200 225 L200 300 L0 300 Z" fill="#080a0f" fill-opacity="0.55" />
+          <text x="16" y="42" fill="#ffffff" fill-opacity="0.22" font-size="11" font-family="sans-serif" font-weight="700" letter-spacing="2">DEMO</text>
+        </svg>
+      `;
+    }
+
+    const grid = document.getElementById('catalogGrid');
+    const modal = document.getElementById('detailModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBadge = document.getElementById('modalBadge');
+    const modalSynopsis = document.getElementById('modalSynopsis');
+    const modalEpisodes = document.getElementById('modalEpisodes');
+
+    function openDetail(item) {
+      modalBadge.textContent = `${item.tag} · ${item.year}`;
+      modalTitle.textContent = item.title;
+      modalSynopsis.textContent = item.synopsis;
+      modalEpisodes.innerHTML = '';
+      for (let i = 1; i <= item.episodes; i += 1) {
+        const btn = document.createElement('div');
+        btn.className = 'ep-btn' + (i === item.lastEp ? ' active' : '');
+        btn.textContent = item.type === 'movie' ? 'Play Movie' : `EP ${i}`;
+        modalEpisodes.appendChild(btn);
+      }
+      modal.classList.add('open');
+    }
+
+    function renderCatalog(filter) {
+      const items = filter === 'all' ? MOCK_CATALOG : MOCK_CATALOG.filter((x) => x.type === filter);
+      grid.innerHTML = '';
+      items.forEach((item, idx) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'poster-card';
+        card.innerHTML = `
+          <div class="poster-art">
+            ${buildPosterSvg(item, idx)}
+            <span class="poster-tag">${item.tag}</span>
+          </div>
+          ${item.progress > 0 ? `<div class="progress-track"><div class="progress-fill" style="width:${item.progress}%"></div></div>` : ''}
+          <div class="poster-info">
+            <div class="poster-title">${item.title}</div>
+            <div class="poster-meta">${item.year} · ${item.type === 'series' ? `${item.episodes} Episodes` : 'Feature'}</div>
+          </div>
+        `;
+        card.addEventListener('click', () => openDetail(item));
+        grid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('.tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        renderCatalog(tab.dataset.filter);
+      });
+    });
+
+    document.getElementById('modalClose').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') modal.classList.remove('open');
+    });
+
+    renderCatalog('all');
+  </script>
+</body>
+</html>
