@@ -4,21 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Family Movie Hub — Interactive Demo</title>
-  <meta name="description" content="Interactive mock demo of Family Movie Hub — try Home, Title Detail, Watch Player, Admin, and Android TV D-Pad navigation with 100% fictional data." />
+  <meta name="description" content="Interactive mock demo of Family Movie Hub — try Home, Title Detail, Watch Player, Admin, and Android TV D-Pad navigation with fictional data." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #080a0f;
-      --bg-elevated: #111520;
-      --bg-card: #161b28;
-      --bg-card-hover: #1d2436;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.18);
-      --text: #f3f5f8;
-      --text-muted: #a6b0c0;
-      --text-dim: #7b8598;
+      --bg-elevated: #101520;
+      --bg-card: #161c2b;
+      --bg-card-hover: #1e2639;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.2);
+      --text: #f5f7fa;
+      --text-muted: #b4bece;
+      --text-dim: #8c97ab;
       --accent: #e50914;
       --accent-hover: #ff1f2a;
       --accent-soft: rgba(229, 9, 20, 0.16);
@@ -26,10 +26,10 @@
       --emerald: #34d399;
       --cyan: #38bdf8;
       --amber: #fbbf24;
-      --radius: 14px;
-      --radius-sm: 10px;
+      --radius: 16px;
+      --radius-sm: 12px;
       --shadow: 0 20px 48px rgba(0, 0, 0, 0.48);
-      --max-w: 1200px;
+      --max-w: 1160px;
       --font: "IBM Plex Sans Thai", "Inter", system-ui, -apple-system, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
@@ -38,90 +38,89 @@
     html { scroll-behavior: smooth; }
     body {
       font-family: var(--font);
-      font-size: 16px;
-      line-height: 1.6;
+      font-size: 17px;
+      line-height: 1.7;
       background:
         radial-gradient(1000px 500px at 85% -10%, rgba(229, 9, 20, 0.12), transparent 60%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
     a { color: inherit; text-decoration: none; }
     button, input, select { font-family: var(--font); }
 
-    .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 20px; }
+    .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 22px; }
 
     /* Top Demo Shell Bar */
     .topbar {
       position: sticky; top: 0; z-index: 60;
-      background: rgba(8, 10, 15, 0.9);
+      background: rgba(8, 10, 15, 0.92);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; padding: 10px 0; flex-wrap: wrap;
+      gap: 12px; padding: 12px 0; flex-wrap: wrap;
     }
-    .topbar-left { display: flex; align-items: center; gap: 10px; }
     .back-link {
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 7px 12px; border-radius: 9px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      font-size: 14px; font-weight: 600; color: var(--text);
+      min-height: 44px; padding: 8px 16px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-strong);
+      font-size: 15px; font-weight: 600; color: var(--text);
       transition: 0.15s ease;
     }
-    .back-link:hover { background: rgba(255, 255, 255, 0.12); border-color: var(--border-strong); }
+    .back-link:hover { background: rgba(255, 255, 255, 0.14); }
 
-    .screen-tabs {
-      display: flex; align-items: center; gap: 6px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 12px; padding: 4px;
-      overflow-x: auto; max-width: 100%;
-    }
-    .screen-tab {
-      border: none; background: transparent; color: var(--text-muted);
-      padding: 7px 14px; border-radius: 8px;
-      font-size: 14px; font-weight: 600; cursor: pointer;
-      white-space: nowrap; transition: 0.15s ease;
-    }
-    .screen-tab:hover { color: var(--text); }
-    .screen-tab.active {
-      background: var(--accent); color: #fff;
-      box-shadow: 0 4px 14px var(--accent-glow);
-    }
-
-    .topbar-right { display: flex; align-items: center; gap: 8px; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
     .demo-pill {
-      font-size: 12px; font-weight: 600;
-      padding: 4px 10px; border-radius: 999px;
-      background: rgba(251, 191, 36, 0.12);
-      border: 1px solid rgba(251, 191, 36, 0.35);
+      font-size: 13px; font-weight: 600;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(251, 191, 36, 0.13);
+      border: 1px solid rgba(251, 191, 36, 0.38);
       color: var(--amber); white-space: nowrap;
     }
     .lang-toggle {
       display: inline-flex; background: var(--bg-card);
-      border: 1px solid var(--border-strong); border-radius: 999px; padding: 2px;
+      border: 1px solid var(--border-strong); border-radius: 999px; padding: 3px; gap: 2px;
     }
     .lang-btn {
       border: none; background: transparent; color: var(--text-muted);
-      font-size: 12px; font-weight: 700; padding: 4px 10px;
-      border-radius: 999px; cursor: pointer;
+      font-size: 14px; font-weight: 700; min-width: 46px; min-height: 44px;
+      padding: 0 12px; border-radius: 999px; cursor: pointer;
     }
     .lang-btn.active { background: var(--accent); color: #fff; }
 
+    .screen-tabs-wrap {
+      width: 100%; border-top: 1px solid var(--border); padding: 10px 0 12px;
+    }
+    .screen-tabs {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .screen-tab {
+      border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text-muted);
+      min-height: 44px; padding: 8px 18px; border-radius: 12px;
+      font-size: 15px; font-weight: 600; cursor: pointer;
+      white-space: nowrap; transition: 0.15s ease;
+    }
+    .screen-tab:hover { color: var(--text); border-color: var(--border-strong); }
+    .screen-tab.active {
+      background: var(--accent); color: #fff; border-color: var(--accent);
+      box-shadow: 0 4px 16px var(--accent-glow);
+    }
+
     /* Shared UI helpers */
-    .screen { display: none; padding: 24px 0 64px; }
+    .screen { display: none; padding: 26px 0 64px; }
     .screen.active { display: block; }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 11px 20px; border-radius: 10px;
-      font-size: 15px; font-weight: 600; cursor: pointer;
+      min-height: 48px; padding: 11px 22px; border-radius: 12px;
+      font-size: 16px; font-weight: 600; cursor: pointer;
       border: 1px solid transparent; transition: 0.16s ease;
     }
     .btn-primary {
@@ -134,35 +133,35 @@
       border-color: var(--border-strong);
     }
     .btn-ghost:hover { background: rgba(255, 255, 255, 0.14); }
-    .btn-sm { padding: 7px 13px; font-size: 14px; border-radius: 8px; }
+    .btn-sm { min-height: 44px; padding: 8px 16px; font-size: 14px; border-radius: 10px; }
 
     .pill {
       display: inline-flex; align-items: center; gap: 6px;
-      font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border);
-      color: #e2e8f0;
+      font-size: 14px; font-weight: 600; padding: 5px 12px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09); border: 1px solid var(--border);
+      color: #e6ecf5;
     }
 
-    /* ============ 1. HOME SCREEN ============ */
+    /* 1. HOME */
     .hero-banner {
       position: relative; overflow: hidden;
-      border-radius: 18px; border: 1px solid var(--border-strong);
-      padding: 42px 36px; margin-bottom: 28px;
+      border-radius: 20px; border: 1px solid var(--border-strong);
+      padding: 44px 38px; margin-bottom: 32px;
       box-shadow: var(--shadow);
     }
-    .hero-banner h1 { font-size: clamp(1.8rem, 3.6vw, 2.7rem); line-height: 1.2; margin: 10px 0 8px; }
-    .hero-banner p { color: #d3dbe8; max-width: 600px; font-size: 15px; margin-bottom: 20px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-banner h1 { font-size: clamp(1.9rem, 3.8vw, 2.75rem); line-height: 1.22; margin: 12px 0 10px; }
+    .hero-banner p { color: #dbe2ee; max-width: 640px; font-size: 17px; margin-bottom: 22px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
     .section-title {
-      font-size: 1.2rem; font-weight: 700; margin-bottom: 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 1.35rem; font-weight: 700; margin-bottom: 16px;
+      display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-    .section-note { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+    .section-note { font-size: 14px; color: var(--text-muted); font-weight: 500; line-height: 1.55; }
 
     .continue-row {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 14px; margin-bottom: 30px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px; margin-bottom: 34px;
     }
     .continue-card {
       background: var(--bg-card); border: 1px solid var(--border);
@@ -171,40 +170,40 @@
     }
     .continue-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
     .continue-thumb {
-      height: 118px; position: relative; padding: 12px;
-      display: flex; align-items: flex-end; justify-content: space-between;
+      height: 126px; position: relative; padding: 14px;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 8px;
     }
-    .continue-body { padding: 12px 14px; }
-    .continue-body strong { display: block; font-size: 15px; }
-    .continue-body span { font-size: 13px; color: var(--text-muted); }
+    .continue-body { padding: 14px 16px; }
+    .continue-body strong { display: block; font-size: 17px; margin-bottom: 2px; }
+    .continue-body span { font-size: 14px; color: var(--text-muted); }
 
     .filter-bar {
-      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
-      justify-content: space-between; margin-bottom: 18px;
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+      justify-content: space-between; margin-bottom: 20px;
       background: var(--bg-elevated); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 12px 14px;
+      border-radius: var(--radius); padding: 14px 16px;
     }
     .search-input {
       background: var(--bg-card); border: 1px solid var(--border-strong);
-      color: var(--text); border-radius: 9px; padding: 9px 14px;
-      font-size: 15px; min-width: 220px; flex: 1;
+      color: var(--text); border-radius: 10px; padding: 10px 16px;
+      font-size: 16px; min-height: 46px; min-width: 210px; flex: 1;
     }
     .search-input::placeholder { color: var(--text-dim); }
-    .filter-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .chip-btn {
       border: 1px solid var(--border); background: var(--bg-card);
-      color: var(--text-muted); padding: 6px 12px; border-radius: 999px;
-      font-size: 13px; font-weight: 600; cursor: pointer;
+      color: var(--text-muted); min-height: 44px; padding: 8px 15px; border-radius: 999px;
+      font-size: 14px; font-weight: 600; cursor: pointer;
     }
     .chip-btn.active { background: var(--text); color: #080a0f; border-color: var(--text); }
     .cat-select {
       background: var(--bg-card); border: 1px solid var(--border-strong);
-      color: var(--text); border-radius: 9px; padding: 8px 12px; font-size: 14px;
+      color: var(--text); border-radius: 10px; min-height: 46px; padding: 8px 14px; font-size: 15px;
     }
 
     .catalog-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
-      gap: 16px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 18px;
     }
     .poster-card {
       background: var(--bg-card); border: 1px solid var(--border);
@@ -219,50 +218,46 @@
     .poster-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
     .poster-badge {
       position: relative; z-index: 2; align-self: flex-start;
-      font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px;
-      background: rgba(8, 10, 15, 0.78); border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 8px;
+      background: rgba(8, 10, 15, 0.82); border: 1px solid rgba(255, 255, 255, 0.18);
     }
-    .progress-track { height: 4px; background: rgba(255, 255, 255, 0.14); width: 100%; }
+    .progress-track { height: 5px; background: rgba(255, 255, 255, 0.16); width: 100%; border-radius: 999px; overflow: hidden; }
     .progress-fill { height: 100%; background: var(--accent); transition: width 0.2s ease; }
-    .poster-info { padding: 12px 14px; }
-    .poster-title { font-size: 15px; font-weight: 700; }
-    .poster-meta { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+    .poster-info { padding: 14px 15px; }
+    .poster-title { font-size: 16px; font-weight: 700; line-height: 1.35; }
+    .poster-meta { font-size: 14px; color: var(--text-muted); margin-top: 3px; }
 
-    /* ============ 2. TITLE DETAIL SCREEN ============ */
+    /* 2. TITLE DETAIL */
     .detail-hero {
-      border-radius: 18px; border: 1px solid var(--border-strong);
-      padding: 36px 32px; margin-bottom: 24px; box-shadow: var(--shadow);
+      border-radius: 20px; border: 1px solid var(--border-strong);
+      padding: 40px 34px; margin-bottom: 26px; box-shadow: var(--shadow);
     }
-    .detail-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0 14px; font-size: 14px; color: #d5dce7; }
+    .detail-meta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 12px 0 16px; font-size: 16px; color: #dbe2ee; }
     .rating-star { color: var(--amber); font-weight: 700; }
-    .detail-synopsis { max-width: 680px; color: #cbd5e1; margin-bottom: 22px; font-size: 15px; }
+    .detail-synopsis { max-width: 680px; color: #d5dce7; margin-bottom: 24px; font-size: 17px; }
 
-    .ep-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+    .ep-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
     .ep-card {
       background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: var(--radius-sm); padding: 14px 16px; cursor: pointer;
+      border-radius: var(--radius-sm); padding: 16px 18px; cursor: pointer;
       transition: 0.15s ease; text-align: left; color: inherit;
     }
     .ep-card:hover { border-color: var(--border-strong); background: var(--bg-card-hover); }
-    .ep-card.current { border-color: var(--accent); background: rgba(229, 9, 20, 0.1); }
-    .ep-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
-    .ep-top strong { font-size: 15px; }
-    .ep-top span { font-size: 13px; color: var(--text-muted); }
+    .ep-card.current { border-color: var(--accent); background: rgba(229, 9, 20, 0.12); }
+    .ep-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+    .ep-top strong { font-size: 16px; }
+    .ep-top span { font-size: 14px; color: var(--text-muted); white-space: nowrap; }
 
-    /* ============ 3. WATCH PLAYER SCREEN ============ */
+    /* 3. WATCH PLAYER */
     .player-shell {
       background: #04060a; border: 1px solid var(--border-strong);
-      border-radius: 16px; overflow: hidden; box-shadow: var(--shadow);
-      position: relative;
+      border-radius: 18px; overflow: hidden; box-shadow: var(--shadow);
     }
     .player-stage {
       position: relative; aspect-ratio: 16 / 9; overflow: hidden;
       background: #05070d; display: flex; align-items: center; justify-content: center;
     }
-    .player-visual {
-      position: absolute; inset: 0;
-      transition: transform 0.35s ease;
-    }
+    .player-visual { position: absolute; inset: 0; transition: transform 0.35s ease; }
     .player-visual.fit { transform: scale(1); }
     .player-visual.fill { transform: scale(1.06); }
     .player-visual.zoom { transform: scale(1.15); }
@@ -273,184 +268,183 @@
       100% { transform: translate(0, 0) scale(1); }
     }
     .ambient-orb {
-      position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.48;
+      position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.5;
       animation: ambientDrift 9s ease-in-out infinite;
     }
     .player-paused .ambient-orb { animation-play-state: paused; }
 
-    .player-top {
+    .player-top-overlay {
       position: absolute; top: 0; left: 0; right: 0; z-index: 4;
       padding: 18px 22px;
-      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.82), transparent);
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent);
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
     }
-    .player-title-wrap strong { display: block; font-size: 18px; }
-    .player-title-wrap span { font-size: 13px; color: #cbd5e1; }
+    .player-title-wrap strong { display: block; font-size: 20px; line-height: 1.3; }
+    .player-title-wrap span { font-size: 14px; color: #dbe2ee; }
 
     .player-center {
       position: relative; z-index: 4;
       display: flex; align-items: center; gap: 22px;
     }
     .p-circle {
-      width: 56px; height: 56px; border-radius: 50%;
-      background: rgba(8, 10, 15, 0.65); border: 1px solid rgba(255, 255, 255, 0.28);
-      color: #fff; font-size: 14px; font-weight: 700; cursor: pointer;
+      width: 60px; height: 60px; border-radius: 50%;
+      background: rgba(8, 10, 15, 0.7); border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff; font-size: 15px; font-weight: 700; cursor: pointer;
       display: grid; place-items: center; transition: 0.15s ease;
     }
-    .p-circle:hover { background: rgba(255, 255, 255, 0.2); }
+    .p-circle:hover { background: rgba(255, 255, 255, 0.22); }
     .p-circle.main {
-      width: 72px; height: 72px; background: var(--accent); border-color: transparent;
-      font-size: 22px; box-shadow: 0 0 28px var(--accent-glow);
+      width: 76px; height: 76px; background: var(--accent); border-color: transparent;
+      font-size: 24px; box-shadow: 0 0 28px var(--accent-glow);
     }
     .p-circle.main:hover { background: var(--accent-hover); }
 
-    .player-bottom {
-      position: absolute; bottom: 0; left: 0; right: 0; z-index: 4;
-      padding: 20px 22px 16px;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.92), transparent);
+    /* Player control bar placed cleanly beneath video stage so text NEVER overlaps on mobile! */
+    .player-bar {
+      background: #0b0f18; border-top: 1px solid var(--border);
+      padding: 16px 22px 20px;
     }
-    .scrub-wrap {
-      width: 100%; padding: 8px 0; cursor: pointer;
-    }
+    .scrub-wrap { width: 100%; padding: 10px 0; cursor: pointer; }
     .scrub-bar {
-      height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.24);
+      height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.22);
       position: relative;
     }
-    .scrub-fill {
-      height: 100%; border-radius: 999px; background: var(--accent);
-      position: relative;
-    }
+    .scrub-fill { height: 100%; border-radius: 999px; background: var(--accent); position: relative; }
     .scrub-knob {
-      width: 14px; height: 14px; border-radius: 50%;
+      width: 18px; height: 18px; border-radius: 50%;
       background: var(--accent); border: 2px solid #fff;
-      position: absolute; right: -7px; top: -4px;
+      position: absolute; right: -9px; top: -5px;
     }
     .player-controls-row {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; flex-wrap: wrap; margin-top: 6px;
+      gap: 12px; flex-wrap: wrap; margin-top: 8px;
     }
-    .player-time { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
-    .player-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .player-time { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .player-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .p-btn {
-      background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #fff; padding: 6px 12px; border-radius: 8px;
-      font-size: 13px; font-weight: 600; cursor: pointer;
+      background: rgba(255, 255, 255, 0.1); border: 1px solid var(--border-strong);
+      color: #fff; min-height: 44px; padding: 8px 16px; border-radius: 10px;
+      font-size: 14px; font-weight: 600; cursor: pointer;
     }
-    .p-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    .p-btn:hover { background: rgba(255, 255, 255, 0.18); }
     .p-btn.active { background: var(--accent); border-color: var(--accent); }
 
-    /* Player Popover Drawers */
     .player-drawer {
-      display: none; padding: 18px 22px;
-      background: #0e131e; border-top: 1px solid var(--border);
+      display: none; padding: 20px 22px;
+      background: #101624; border-top: 1px solid var(--border);
     }
     .player-drawer.open { display: block; }
-    .settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
-    .settings-group h4 { font-size: 14px; color: var(--text-muted); margin-bottom: 8px; }
-    .seg-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+    .settings-group h4 { font-size: 15px; color: var(--text-muted); margin-bottom: 10px; }
+    .seg-row { display: flex; flex-wrap: wrap; gap: 8px; }
 
-    /* ============ 4. ADMIN SCREEN ============ */
+    /* 4. ADMIN */
     .admin-head {
       display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 12px; margin-bottom: 18px;
+      flex-wrap: wrap; gap: 14px; margin-bottom: 20px;
     }
-    .admin-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; }
+    .admin-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 20px; }
     .panel {
       background: var(--bg-elevated); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 20px;
+      border-radius: var(--radius); padding: 22px; min-width: 0;
     }
-    .admin-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .admin-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
     .admin-row {
       background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 10px; padding: 12px 14px; cursor: pointer;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      border-radius: 12px; padding: 14px 16px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap;
     }
-    .admin-row.selected { border-color: var(--accent); background: rgba(229, 9, 20, 0.08); }
+    .admin-row.selected { border-color: var(--accent); background: rgba(229, 9, 20, 0.1); }
+    .admin-file-path {
+      font-family: var(--mono); font-size: 13px; color: #7dd3fc;
+      margin-top: 4px; word-break: break-all;
+    }
     .storage-box {
       background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 10px; padding: 14px; margin-bottom: 14px;
+      border-radius: 12px; padding: 16px; margin-bottom: 16px;
     }
-    .storage-bar { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); margin: 8px 0; overflow: hidden; }
+    .storage-bar { height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); margin: 10px 0; overflow: hidden; }
     .storage-fill { height: 100%; width: 24.5%; background: linear-gradient(90deg, var(--emerald), var(--cyan)); }
 
-    /* ============ 5. ANDROID TV SCREEN ============ */
-    .tv-layout { display: grid; grid-template-columns: 1fr 240px; gap: 20px; align-items: start; }
+    /* 5. ANDROID TV */
+    .tv-layout { display: grid; grid-template-columns: 1fr 260px; gap: 22px; align-items: start; }
     .tv-frame {
-      aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden;
-      border: 4px solid #22293a; background: #090c14;
-      box-shadow: var(--shadow); padding: 26px 28px;
-      display: flex; flex-direction: column; justify-content: space-between;
-      position: relative;
+      min-height: 410px; border-radius: 20px; overflow: hidden;
+      border: 4px solid #262f44; background: #090c14;
+      box-shadow: var(--shadow); padding: 28px 30px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
     }
-    .tv-hero-title { font-size: clamp(1.4rem, 2.8vw, 2.2rem); font-weight: 800; line-height: 1.2; margin: 6px 0; }
-    .tv-hero-meta { font-size: 14px; color: #cbd5e1; margin-bottom: 14px; }
-    .tv-shelf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .tv-hero-title { font-size: clamp(1.5rem, 3vw, 2.3rem); font-weight: 700; line-height: 1.25; margin: 10px 0 8px; }
+    .tv-hero-meta { font-size: 16px; color: #dbe2ee; margin-bottom: 18px; max-width: 600px; }
+    .tv-shelf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
     .tv-card {
-      border-radius: 12px; padding: 12px; height: 112px;
-      display: flex; flex-direction: column; justify-content: flex-end;
-      border: 2px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px; padding: 14px; min-height: 122px;
+      display: flex; flex-direction: column; justify-content: flex-end; gap: 4px;
+      border: 2px solid rgba(255, 255, 255, 0.14);
       transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
-      cursor: pointer; position: relative; overflow: hidden;
+      cursor: pointer;
     }
     .tv-card.focused {
-      transform: scale(1.06);
+      transform: scale(1.05);
       border: 3px solid #ffffff;
       box-shadow: 0 0 0 3px var(--accent), 0 10px 26px var(--accent-glow);
       z-index: 2;
     }
-    .tv-card strong { font-size: 14px; position: relative; z-index: 2; }
-    .tv-card span { font-size: 12px; color: #cbd5e1; position: relative; z-index: 2; }
+    .tv-card strong { font-size: 15px; line-height: 1.3; }
+    .tv-card span { font-size: 13px; color: #dce3ee; }
 
     .remote-box {
       background: var(--bg-elevated); border: 1px solid var(--border);
-      border-radius: 18px; padding: 20px; text-align: center;
+      border-radius: 18px; padding: 22px; text-align: center;
     }
     .remote-pad {
-      display: grid; grid-template-columns: repeat(3, 56px); gap: 8px;
-      justify-content: center; margin: 16px 0;
+      display: grid; grid-template-columns: repeat(3, 62px); gap: 10px;
+      justify-content: center; margin: 18px 0;
     }
     .r-btn {
-      width: 56px; height: 56px; border-radius: 14px;
+      width: 62px; height: 62px; border-radius: 14px;
       background: var(--bg-card); border: 1px solid var(--border-strong);
-      color: var(--text); font-size: 16px; font-weight: 700; cursor: pointer;
+      color: var(--text); font-size: 18px; font-weight: 700; cursor: pointer;
     }
     .r-btn:hover { background: var(--bg-card-hover); }
-    .r-btn.ok { background: var(--accent); border-color: transparent; color: #fff; font-size: 14px; }
+    .r-btn.ok { background: var(--accent); border-color: transparent; color: #fff; font-size: 15px; }
 
     /* Modal & Toast */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 100;
-      background: rgba(4, 6, 10, 0.8); backdrop-filter: blur(6px);
+      background: rgba(4, 6, 10, 0.82); backdrop-filter: blur(6px);
       display: none; align-items: center; justify-content: center; padding: 18px;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      width: 100%; max-width: 560px; background: #121723;
-      border: 1px solid var(--border-strong); border-radius: 16px; overflow: hidden;
-      box-shadow: var(--shadow);
+      width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto;
+      background: #121723; border: 1px solid var(--border-strong);
+      border-radius: 18px; box-shadow: var(--shadow);
     }
     .modal-head {
-      padding: 16px 20px; border-bottom: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 22px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
     }
+    .modal-head strong { font-size: 18px; }
     .modal-close {
-      background: rgba(255, 255, 255, 0.08); border: none; color: #fff;
-      width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 18px;
+      background: rgba(255, 255, 255, 0.1); border: none; color: #fff;
+      min-width: 44px; min-height: 44px; border-radius: 10px; cursor: pointer; font-size: 22px;
     }
-    .modal-body { padding: 18px 20px 22px; }
+    .modal-body { padding: 20px 22px 24px; }
     .b2-file-btn {
       width: 100%; text-align: left; background: var(--bg-card);
-      border: 1px solid var(--border); border-radius: 10px;
-      padding: 11px 14px; color: var(--text); cursor: pointer; margin-bottom: 8px;
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 16px; color: var(--text); cursor: pointer; margin-bottom: 10px;
     }
     .b2-file-btn:hover { border-color: var(--cyan); background: #1a2335; }
-    .b2-file-btn code { display: block; font-family: var(--mono); font-size: 13px; color: var(--cyan); }
-    .b2-file-btn span { font-size: 12px; color: var(--text-muted); }
+    .b2-file-btn code { display: block; font-family: var(--mono); font-size: 14px; color: #7dd3fc; word-break: break-all; }
+    .b2-file-btn span { font-size: 13px; color: var(--text-muted); }
 
     .toast {
-      position: fixed; bottom: 22px; right: 22px; z-index: 120;
-      background: #172033; border: 1px solid var(--emerald); color: #e2e8f0;
-      padding: 11px 16px; border-radius: 10px; font-size: 14px; font-weight: 600;
+      position: fixed; bottom: 20px; left: 20px; right: 20px; max-width: 460px; margin-left: auto; z-index: 120;
+      background: #172033; border: 1px solid var(--emerald); color: #f1f5f9;
+      padding: 14px 18px; border-radius: 12px; font-size: 15px; font-weight: 600;
       box-shadow: var(--shadow); display: none;
     }
     .toast.show { display: block; }
@@ -461,35 +455,44 @@
     }
     @media (max-width: 600px) {
       .container { padding: 0 14px; }
-      .hero-banner, .detail-hero { padding: 26px 20px; }
+      .hero-banner, .detail-hero, .tv-frame { padding: 24px 18px; }
       .demo-pill { display: none; }
+      .screen-tab { padding: 8px 13px; font-size: 14px; }
+      .player-top-overlay { padding: 12px 14px; flex-wrap: wrap; }
+      .player-title-wrap strong { font-size: 16px; }
       .player-center { gap: 14px; }
-      .p-circle { width: 46px; height: 46px; font-size: 12px; }
-      .p-circle.main { width: 60px; height: 60px; font-size: 18px; }
+      .p-circle { width: 50px; height: 50px; font-size: 13px; }
+      .p-circle.main { width: 64px; height: 64px; font-size: 20px; }
+      .player-bar { padding: 14px 14px 18px; }
+      .player-actions { width: 100%; }
+      .player-actions .p-btn { flex: 1; }
+      .catalog-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="container topbar-inner">
-      <div class="topbar-left">
+    <div class="container">
+      <div class="topbar-inner">
         <a href="./index.html" class="back-link" data-i18n="back_overview"></a>
-      </div>
-
-      <nav class="screen-tabs" role="tablist" aria-label="Demo screens">
-        <button type="button" class="screen-tab active" data-screen="home" data-i18n="tab_home"></button>
-        <button type="button" class="screen-tab" data-screen="detail" data-i18n="tab_detail"></button>
-        <button type="button" class="screen-tab" data-screen="player" data-i18n="tab_player"></button>
-        <button type="button" class="screen-tab" data-screen="admin" data-i18n="tab_admin"></button>
-        <button type="button" class="screen-tab" data-screen="tv" data-i18n="tab_tv"></button>
-      </nav>
-
-      <div class="topbar-right">
-        <span class="demo-pill" data-i18n="demo_pill"></span>
-        <div class="lang-toggle" role="group" aria-label="Language switcher">
-          <button type="button" class="lang-btn active" id="btnTh">TH</button>
-          <button type="button" class="lang-btn" id="btnEn">EN</button>
+        <div class="topbar-right">
+          <span class="demo-pill" data-i18n="demo_pill"></span>
+          <div class="lang-toggle" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn active" id="btnTh" aria-pressed="true">TH</button>
+            <button type="button" class="lang-btn" id="btnEn" aria-pressed="false">EN</button>
+          </div>
         </div>
+      </div>
+    </div>
+    <div class="screen-tabs-wrap">
+      <div class="container">
+        <nav class="screen-tabs" role="tablist" aria-label="Demo screens">
+          <button type="button" class="screen-tab active" data-screen="home" data-i18n="tab_home"></button>
+          <button type="button" class="screen-tab" data-screen="detail" data-i18n="tab_detail"></button>
+          <button type="button" class="screen-tab" data-screen="player" data-i18n="tab_player"></button>
+          <button type="button" class="screen-tab" data-screen="admin" data-i18n="tab_admin"></button>
+          <button type="button" class="screen-tab" data-screen="tv" data-i18n="tab_tv"></button>
+        </nav>
       </div>
     </div>
   </header>
@@ -509,11 +512,12 @@
         <span data-i18n="home_catalog"></span>
       </div>
       <div class="filter-bar">
-        <input type="search" class="search-input" id="searchInput" />
+        <input type="search" class="search-input" id="searchInput" aria-label="Search titles" />
         <div class="filter-group" id="statusFilters"></div>
         <select class="cat-select" id="catSelect" aria-label="Category filter"></select>
       </div>
       <div class="catalog-grid" id="homeCatalog"></div>
+      <p id="emptyMsg" class="section-note" style="display:none;text-align:center;padding:32px 0;" data-i18n="home_empty"></p>
     </section>
 
     <!-- 2. TITLE DETAIL -->
@@ -535,40 +539,40 @@
             <div class="ambient-orb" id="orbB" style="width:320px;height:320px;bottom:8%;right:16%;animation-delay:-4s;"></div>
           </div>
 
-          <div class="player-top">
+          <div class="player-top-overlay">
             <div class="player-title-wrap">
               <strong id="playerTitle"></strong>
               <span id="playerSub"></span>
             </div>
-            <span class="pill" id="playerQualityBadge">HLS · Auto</span>
+            <span class="pill" id="playerQualityBadge"></span>
           </div>
 
           <div class="player-center">
-            <button type="button" class="p-circle" id="btnSeekBack">-10s</button>
+            <button type="button" class="p-circle" id="btnSeekBack" aria-label="Rewind 10 seconds">-10s</button>
             <button type="button" class="p-circle main" id="btnPlayPause" aria-label="Play or pause">❚❚</button>
-            <button type="button" class="p-circle" id="btnSeekFwd">+10s</button>
+            <button type="button" class="p-circle" id="btnSeekFwd" aria-label="Forward 10 seconds">+10s</button>
           </div>
+        </div>
 
-          <div class="player-bottom">
-            <div class="scrub-wrap" id="scrubWrap" aria-label="Timeline">
-              <div class="scrub-bar">
-                <div class="scrub-fill" id="scrubFill" style="width:0%">
-                  <div class="scrub-knob"></div>
-                </div>
+        <div class="player-bar">
+          <div class="scrub-wrap" id="scrubWrap" role="slider" aria-label="Timeline">
+            <div class="scrub-bar">
+              <div class="scrub-fill" id="scrubFill" style="width:0%">
+                <div class="scrub-knob"></div>
               </div>
             </div>
-            <div class="player-controls-row">
-              <div class="player-time" id="playerTime">00:00 / 42:00</div>
-              <div class="player-actions">
-                <button type="button" class="p-btn" id="btnToggleEps" data-i18n="player_eps"></button>
-                <button type="button" class="p-btn" id="btnToggleSettings" data-i18n="player_settings"></button>
-              </div>
+          </div>
+          <div class="player-controls-row">
+            <div class="player-time" id="playerTime">00:00 / 42:00</div>
+            <div class="player-actions">
+              <button type="button" class="p-btn" id="btnToggleEps" data-i18n="player_eps"></button>
+              <button type="button" class="p-btn" id="btnToggleSettings" data-i18n="player_settings"></button>
             </div>
           </div>
         </div>
 
         <div class="player-drawer" id="drawerEps">
-          <div class="section-title" style="margin-bottom:10px;">
+          <div class="section-title" style="margin-bottom:12px;">
             <span data-i18n="player_choose_ep"></span>
           </div>
           <div class="ep-list" id="playerEpList"></div>
@@ -597,32 +601,30 @@
     <section class="screen" id="screen-admin">
       <div class="admin-head">
         <div>
-          <h2 data-i18n="admin_title"></h2>
+          <h2 style="font-size:1.5rem;" data-i18n="admin_title"></h2>
           <p class="section-note" data-i18n="admin_sub"></p>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary btn-sm" id="btnOpenB2" data-i18n="admin_open_b2"></button>
-        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="btnOpenB2" data-i18n="admin_open_b2"></button>
       </div>
 
       <div class="admin-grid">
         <div class="panel">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong data-i18n="admin_titles_col"></strong>
-            <span class="pill">role: admin</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <strong style="font-size:18px;" data-i18n="admin_titles_col"></strong>
+            <span class="pill" data-i18n="admin_role_badge"></span>
           </div>
           <div class="admin-list" id="adminTitleList"></div>
         </div>
 
         <div class="panel">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <strong id="adminRightHeading"></strong>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <strong style="font-size:18px;" id="adminRightHeading"></strong>
             <div class="filter-group">
               <button type="button" class="chip-btn active" id="adminTabInfo" data-i18n="admin_tab_info"></button>
               <button type="button" class="chip-btn" id="adminTabEps" data-i18n="admin_tab_eps"></button>
             </div>
           </div>
-          <div id="adminRightBody" style="margin-top:14px;"></div>
+          <div id="adminRightBody" style="margin-top:16px;"></div>
         </div>
       </div>
     </section>
@@ -636,21 +638,21 @@
       <div class="tv-layout">
         <div class="tv-frame" id="tvFrame">
           <div>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-              <strong style="font-size:15px;">Family Movie Hub TV</strong>
-              <span class="pill" style="font-size:12px;">Kotlin · Media3 · D-Pad</span>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+              <strong style="font-size:17px;">Family Movie Hub TV</strong>
+              <span class="pill" data-i18n="tv_mode_badge"></span>
             </div>
             <div id="tvHeroContent"></div>
           </div>
           <div>
-            <div style="font-size:14px;font-weight:700;margin-bottom:10px;" data-i18n="tv_shelf_title"></div>
+            <div style="font-size:16px;font-weight:700;margin-bottom:12px;" data-i18n="tv_shelf_title"></div>
             <div class="tv-shelf" id="tvShelf"></div>
           </div>
         </div>
 
         <div class="remote-box">
-          <strong data-i18n="remote_title"></strong>
-          <p class="section-note" style="margin-top:4px;" data-i18n="remote_desc"></p>
+          <strong style="font-size:18px;" data-i18n="remote_title"></strong>
+          <p class="section-note" style="margin-top:6px;" data-i18n="remote_desc"></p>
           <div class="remote-pad">
             <div></div>
             <button type="button" class="r-btn" data-dir="up" aria-label="Up">▲</button>
@@ -669,18 +671,18 @@
   </main>
 
   <!-- Mock Trailer Modal -->
-  <div class="modal-backdrop" id="trailerModal" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" id="trailerModal" role="dialog" aria-modal="true" aria-labelledby="trailerTitle">
     <div class="modal">
       <div class="modal-head">
         <strong id="trailerTitle"></strong>
-        <button type="button" class="modal-close" id="closeTrailer">×</button>
+        <button type="button" class="modal-close" id="closeTrailer" aria-label="Close">×</button>
       </div>
       <div class="modal-body">
-        <div style="aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,#1d3557,#0b0e16,#3b1220);display:grid;place-items:center;text-align:center;padding:20px;margin-bottom:12px;border:1px solid var(--border);">
+        <div style="aspect-ratio:16/9;border-radius:14px;background:linear-gradient(135deg,#1d3557,#0b0e16,#3b1220);display:grid;place-items:center;text-align:center;padding:24px;border:1px solid var(--border);">
           <div>
-            <div style="font-size:32px;margin-bottom:6px;">▶</div>
-            <strong data-i18n="trailer_mock_title"></strong>
-            <p class="section-note" style="margin-top:4px;" data-i18n="trailer_mock_desc"></p>
+            <div style="font-size:38px;margin-bottom:8px;">▶</div>
+            <strong style="font-size:18px;" data-i18n="trailer_mock_title"></strong>
+            <p class="section-note" style="margin-top:8px;" data-i18n="trailer_mock_desc"></p>
           </div>
         </div>
       </div>
@@ -688,15 +690,15 @@
   </div>
 
   <!-- Mock B2 File Picker Modal -->
-  <div class="modal-backdrop" id="b2Modal" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" id="b2Modal" role="dialog" aria-modal="true" aria-labelledby="b2ModalTitle">
     <div class="modal">
       <div class="modal-head">
-        <strong data-i18n="b2_modal_title"></strong>
-        <button type="button" class="modal-close" id="closeB2">×</button>
+        <strong id="b2ModalTitle" data-i18n="b2_modal_title"></strong>
+        <button type="button" class="modal-close" id="closeB2" aria-label="Close">×</button>
       </div>
       <div class="modal-body">
         <div class="storage-box">
-          <div style="display:flex;justify-content:space-between;font-size:14px;">
+          <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:15px;">
             <strong data-i18n="b2_storage_label"></strong>
             <span style="color:var(--emerald);font-weight:700;" data-i18n="b2_storage_val"></span>
           </div>
@@ -708,11 +710,12 @@
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     const TXT = {
       th: {
+        page_title: 'Family Movie Hub — ทดลองเล่นหน้าแอปจำลอง',
         back_overview: '← กลับหน้าแนะนำโปรเจกต์',
         tab_home: 'หน้าแรก',
         tab_detail: 'เลือกตอน',
@@ -721,8 +724,9 @@
         tab_tv: 'แอปทีวี',
         demo_pill: 'โหมดจำลอง · ข้อมูลสมมติ',
         home_continue: 'ดูต่อจากที่ค้างไว้',
-        home_continue_note: 'ลองเลื่อนเวลาในหน้าเครื่องเล่น แล้วกลับมาดูแถบนี้ได้เลย',
+        home_continue_note: 'ลองกดเลื่อนเวลาในหน้าเครื่องเล่น แล้วกลับมาดูแถบนี้ได้ทันที',
         home_catalog: 'คลังเรื่องทั้งหมด',
+        home_empty: 'ไม่พบเรื่องที่ตรงกับคำค้นหาหรือตัวกรองนี้',
         search_ph: 'ค้นหาชื่อเรื่อง...',
         st_all: 'ทั้งหมด',
         st_watching: 'กำลังดู',
@@ -738,39 +742,50 @@
         btn_play_movie: '▶ เล่นภาพยนตร์',
         btn_details: 'เลือกตอน / รายละเอียด',
         btn_trailer: 'ดูตัวอย่าง',
+        word_movie: 'ภาพยนตร์',
+        word_eps: 'ตอน',
+        word_not_started: 'ยังไม่เริ่มดู',
+        word_finished: 'ดูจบแล้ว',
+        word_ep_full: 'เต็มเรื่อง',
+        word_ep_label: 'ตอนที่',
+        word_auto: 'อัตโนมัติ',
         detail_episodes: 'รายชื่อตอน',
         detail_hint: 'กดเลือกตอนเพื่อเปิดเล่นในโหมดจำลอง',
         player_eps: 'รายการตอน',
         player_settings: 'ตั้งค่า',
         player_choose_ep: 'เปลี่ยนตอนทันที',
-        set_speed: 'ความเร็วเล่น',
-        set_aspect: 'ขนาดภาพ',
+        set_speed: 'ความเร็วในการเล่น',
+        set_aspect: 'ขนาดภาพบนจอ',
         set_quality: 'คุณภาพวิดีโอ',
         asp_fit: 'พอดีจอ',
         asp_fill: 'เต็มจอ',
         asp_zoom: 'ซูม 115%',
-        admin_title: 'หน้าจัดการคลัง (Admin)',
-        admin_sub: 'สำหรับเพิ่มเรื่อง จัดการตอน และเลือกไฟล์จาก Backblaze B2 แบบจำลอง',
-        admin_open_b2: 'เลือกไฟล์จาก B2 (จำลอง)',
+        admin_title: 'หน้าจัดการคลัง (เฉพาะผู้ดูแล)',
+        admin_sub: 'สำหรับเพิ่มรายชื่อเรื่อง จัดการตอน และเลือกไฟล์จากที่เก็บวิดีโอส่วนตัว (จำลอง)',
+        admin_open_b2: 'เลือกไฟล์วิดีโอ (จำลอง)',
         admin_titles_col: 'รายการหนังและซีรีส์',
+        admin_role_badge: 'สิทธิ์: ผู้ดูแล',
         admin_tab_info: 'ข้อมูลเรื่อง',
         admin_tab_eps: 'จัดการตอน',
-        tv_heading: 'โหมดแอป Android TV (16:9)',
-        tv_hint: 'ใช้ปุ่มรีโมตด้านขวา หรือกดลูกศรบนคีย์บอร์ด + Enter เพื่อเลื่อนโฟกัส D-Pad',
+        admin_pick_file: 'เปลี่ยนไฟล์',
+        tv_heading: 'หน้าแอปสำหรับกล่องทีวี (16:9)',
+        tv_hint: 'กดปุ่มรีโมตด้านขวา หรือใช้ลูกศรบนคีย์บอร์ด + Enter เพื่อเลื่อนกรอบโฟกัส',
+        tv_mode_badge: 'ควบคุมด้วยรีโมต D-Pad',
         tv_shelf_title: 'เลือกเรื่องด้วยรีโมต D-Pad',
         remote_title: 'รีโมตทีวีจำลอง',
-        remote_desc: 'กดเลื่อนซ้าย-ขวา แล้วกด OK เพื่อเปิดเล่น',
+        remote_desc: 'กดซ้าย-ขวา แล้วกด OK เพื่อเปิดเล่น',
         remote_kb: 'รองรับปุ่มลูกศร ◄ ► และ Enter บนคีย์บอร์ด',
-        trailer_mock_title: 'ตัวอย่างจำลอง (Mock Trailer)',
-        trailer_mock_desc: 'ในแอปจริงจะดึงคลิปตัวอย่างจาก YouTube ของเรื่องนั้นมาเล่นทันที',
+        trailer_mock_title: 'ตัวอย่างจำลอง',
+        trailer_mock_desc: 'ในแอปจริงปุ่มนี้จะเปิดคลิปตัวอย่างของเรื่องนั้นขึ้นมาให้ดูทันที',
         b2_modal_title: 'เลือกไฟล์จาก Backblaze B2 (จำลอง)',
         b2_storage_label: 'พื้นที่ใช้งาน Free Tier',
         b2_storage_val: '2.45 GB / 10 GB ฟรี',
-        b2_storage_note: 'ดึงรายชื่อผ่าน Cloudflare Worker Proxy โดยไม่เก็บคีย์ไว้ฝั่งหน้าเว็บ',
-        toast_b2_picked: 'ผูกไฟล์ตัวอย่างเรียบร้อยแล้ว (จำลอง)',
+        b2_storage_note: 'ดึงรายชื่อผ่านตัวกลางอย่างปลอดภัย โดยไม่เก็บคีย์ไว้ในหน้าเว็บ',
+        toast_b2_picked: 'เปลี่ยนไฟล์ตัวอย่างเรียบร้อยแล้ว',
         toast_ep_switched: 'เปลี่ยนไปตอนที่'
       },
       en: {
+        page_title: 'Family Movie Hub — Interactive Demo',
         back_overview: '← Back to Overview',
         tab_home: 'Home',
         tab_detail: 'Title Detail',
@@ -779,8 +794,9 @@
         tab_tv: 'Android TV',
         demo_pill: 'Mock Demo · Fictional Data',
         home_continue: 'Continue Watching',
-        home_continue_note: 'Scrub in Watch Player and come back here to see live updates',
+        home_continue_note: 'Scrub inside Watch Player and come back here to see progress update live',
         home_catalog: 'All Titles',
+        home_empty: 'No titles match this search or filter.',
         search_ph: 'Search titles...',
         st_all: 'All',
         st_watching: 'Watching',
@@ -796,6 +812,13 @@
         btn_play_movie: '▶ Play Movie',
         btn_details: 'Episodes & Details',
         btn_trailer: 'Watch Trailer',
+        word_movie: 'Movie',
+        word_eps: 'Episodes',
+        word_not_started: 'Not started',
+        word_finished: 'Finished',
+        word_ep_full: 'Full Movie',
+        word_ep_label: 'EP',
+        word_auto: 'Auto',
         detail_episodes: 'Episodes',
         detail_hint: 'Click any episode to launch the mock player',
         player_eps: 'Episodes',
@@ -803,29 +826,32 @@
         player_choose_ep: 'Switch Episode',
         set_speed: 'Playback Speed',
         set_aspect: 'Aspect Mode',
-        set_quality: 'Quality',
-        asp_fit: 'Fit',
-        asp_fill: 'Fill',
+        set_quality: 'Video Quality',
+        asp_fit: 'Fit Screen',
+        asp_fill: 'Fill Screen',
         asp_zoom: 'Zoom 115%',
-        admin_title: 'Admin Catalog Console',
-        admin_sub: 'Manage titles, episodes, and pick files from the mock Backblaze B2 proxy',
-        admin_open_b2: 'Pick File from B2 (Mock)',
+        admin_title: 'Admin Console (Owner Only)',
+        admin_sub: 'Manage titles, episodes, and pick files from the mock private storage list',
+        admin_open_b2: 'Pick Video File (Mock)',
         admin_titles_col: 'Titles',
+        admin_role_badge: 'Role: Admin',
         admin_tab_info: 'Details',
         admin_tab_eps: 'Episodes',
+        admin_pick_file: 'Change File',
         tv_heading: 'Android TV App Preview (16:9)',
         tv_hint: 'Use the on-screen remote or keyboard arrows + Enter to move the D-Pad focus',
+        tv_mode_badge: 'D-Pad Remote Mode',
         tv_shelf_title: 'Browse with D-Pad Focus',
         remote_title: 'Mock TV Remote',
-        remote_desc: 'Move left/right and press OK to play',
+        remote_desc: 'Move left or right, then press OK to play',
         remote_kb: 'Keyboard ◄ ► arrows and Enter supported',
         trailer_mock_title: 'Mock Trailer Preview',
-        trailer_mock_desc: 'In the real app, this opens the official YouTube trailer for the title.',
+        trailer_mock_desc: 'In the real app, this button opens the official trailer for the title.',
         b2_modal_title: 'Backblaze B2 File Picker (Mock)',
         b2_storage_label: 'Free Tier Storage',
         b2_storage_val: '2.45 GB / 10 GB Free',
-        b2_storage_note: 'Listed via Cloudflare Worker proxy — B2 keys never touch the browser.',
-        toast_b2_picked: 'Assigned mock file path to episode',
+        b2_storage_note: 'Listed via the secure middleman proxy — storage keys never touch the browser.',
+        toast_b2_picked: 'Updated mock video file',
         toast_ep_switched: 'Switched to EP'
       }
     };
@@ -833,7 +859,7 @@
     const MOCK_B2_FILES = [
       { path: 'demo/midnight-harbor/ep05.mp4', size: '642 MB', type: 'MP4 · 1080p' },
       { path: 'demo/midnight-harbor/ep06.mp4', size: '618 MB', type: 'MP4 · 1080p' },
-      { path: 'demo/paper-lanterns/master.m3u8', size: '820 MB', type: 'HLS Adaptive' },
+      { path: 'demo/paper-lanterns/master.m3u8', size: '820 MB', type: 'HLS' },
       { path: 'demo/orbit-09/feature-1080p.mp4', size: '370 MB', type: 'MP4 · 1080p' }
     ];
 
@@ -850,13 +876,13 @@
         colorB: '#e50914',
         synopsis: {
           th: 'เรื่องแต่งแนวลึกลับในเมืองชายทะเลเงียบสงบ เมื่อพนักงานวิทยุวัยเกษียณรับสัญญาณปริศนาได้ทุกเที่ยงคืน',
-          en: 'A fictional slow-burn coastal mystery where a retired radio operator picks up an unexplained midnight signal.'
+          en: 'A fictional coastal mystery where a retired radio operator picks up an unexplained midnight signal.'
         },
         episodes: [
-          { num: 1, title: 'Low Tide', duration: 2520, pos: 2490, file: 'demo/midnight-harbor/ep01.mp4' },
-          { num: 2, title: 'Frequency 104', duration: 2580, pos: 1420, file: 'demo/midnight-harbor/ep02.mp4' },
-          { num: 3, title: 'Harbor Fog', duration: 2460, pos: 0, file: 'demo/midnight-harbor/ep03.mp4' },
-          { num: 4, title: 'Last Ferry', duration: 2640, pos: 0, file: 'demo/midnight-harbor/ep04.mp4' }
+          { num: 1, title: { th: 'น้ำลงยามค่ำ', en: 'Low Tide' }, duration: 2520, pos: 2490, file: 'demo/midnight-harbor/ep01.mp4' },
+          { num: 2, title: { th: 'คลื่นความถี่ 104', en: 'Frequency 104' }, duration: 2580, pos: 1420, file: 'demo/midnight-harbor/ep02.mp4' },
+          { num: 3, title: { th: 'หมอกริมท่า', en: 'Harbor Fog' }, duration: 2460, pos: 0, file: 'demo/midnight-harbor/ep03.mp4' },
+          { num: 4, title: { th: 'เรือเที่ยวสุดท้าย', en: 'Last Ferry' }, duration: 2640, pos: 0, file: 'demo/midnight-harbor/ep04.mp4' }
         ]
       },
       {
@@ -874,7 +900,7 @@
           en: 'A fictional family drama about three siblings reuniting to restore their grandmother’s lantern shop.'
         },
         episodes: [
-          { num: 1, title: 'Full Feature', duration: 5400, pos: 2268, file: 'demo/paper-lanterns/master.m3u8' }
+          { num: 1, title: { th: 'เต็มเรื่อง', en: 'Full Movie' }, duration: 5400, pos: 2268, file: 'demo/paper-lanterns/master.m3u8' }
         ]
       },
       {
@@ -892,7 +918,7 @@
           en: 'A fictional sci-fi feature about an automated relay satellite drifting out of communication range.'
         },
         episodes: [
-          { num: 1, title: 'Full Feature', duration: 4800, pos: 0, file: 'demo/orbit-09/feature-1080p.mp4' }
+          { num: 1, title: { th: 'เต็มเรื่อง', en: 'Full Movie' }, duration: 4800, pos: 0, file: 'demo/orbit-09/feature-1080p.mp4' }
         ]
       },
       {
@@ -906,13 +932,13 @@
         colorA: '#1b4332',
         colorB: '#52b788',
         synopsis: {
-          th: 'ซีรีส์สารคดีทำอาหารเรื่องแต่ง ดูเพลินๆ กับเมนูบ้านๆ ที่ส่งต่อกันจากรุ่นสู่รุ่น',
+          th: 'ซีรีส์สารคดีทำอาหารเรื่องแต่ง ดูเพลิน ๆ กับเมนูบ้าน ๆ ที่ส่งต่อกันจากรุ่นสู่รุ่น',
           en: 'A cozy fictional documentary series celebrating simple home-cooked recipes passed down across generations.'
         },
         episodes: [
-          { num: 1, title: 'Morning Broth', duration: 1800, pos: 1780, file: 'demo/quiet-kitchen/ep01.mp4' },
-          { num: 2, title: 'Clay Pot Rice', duration: 1860, pos: 1840, file: 'demo/quiet-kitchen/ep02.mp4' },
-          { num: 3, title: 'Rainy Day Tea', duration: 1740, pos: 1710, file: 'demo/quiet-kitchen/ep03.mp4' }
+          { num: 1, title: { th: 'น้ำซุปยามเช้า', en: 'Morning Broth' }, duration: 1800, pos: 1780, file: 'demo/quiet-kitchen/ep01.mp4' },
+          { num: 2, title: { th: 'ข้าวอบหม้อดิน', en: 'Clay Pot Rice' }, duration: 1860, pos: 1840, file: 'demo/quiet-kitchen/ep02.mp4' },
+          { num: 3, title: { th: 'ชาอุ่นวันฝนตก', en: 'Rainy Day Tea' }, duration: 1740, pos: 1710, file: 'demo/quiet-kitchen/ep03.mp4' }
         ]
       },
       {
@@ -926,11 +952,11 @@
         colorA: '#2b2d42',
         colorB: '#a78bfa',
         synopsis: {
-          th: 'ทริปนั่งรถไฟสายชายฝั่งเรื่องแต่ง ผ่านภูเขา สะพานทะเล และสถานีเล็กๆ ท่ามกลางสายหมอก',
+          th: 'ทริปนั่งรถไฟสายชายฝั่งเรื่องแต่ง ผ่านภูเขา สะพานทะเล และสถานีเล็ก ๆ ท่ามกลางสายหมอก',
           en: 'An imagined scenic rail journey across misty hills, seaside viaducts, and quiet mountain stations.'
         },
         episodes: [
-          { num: 1, title: 'Full Feature', duration: 4200, pos: 1050, file: 'demo/coastal-express/movie.mp4' }
+          { num: 1, title: { th: 'เต็มเรื่อง', en: 'Full Movie' }, duration: 4200, pos: 1050, file: 'demo/coastal-express/movie.mp4' }
         ]
       },
       {
@@ -944,13 +970,13 @@
         colorA: '#1d2440',
         colorB: '#fbbf24',
         synopsis: {
-          th: 'ซีรีส์รวมเรื่องสั้นในคืนฝนตก ที่เชื่อมชีวิตผู้คนผ่านร้านหนังสือเล็กๆ เปิดถึงเที่ยงคืน',
+          th: 'ซีรีส์รวมเรื่องสั้นในคืนฝนตก ที่เชื่อมชีวิตผู้คนผ่านร้านหนังสือเล็ก ๆ เปิดถึงเที่ยงคืน',
           en: 'A fictional anthology of warm rainy-night stories connected by a late-night neighborhood bookstore.'
         },
         episodes: [
-          { num: 1, title: 'Umbrella Bench', duration: 2100, pos: 0, file: 'demo/echoes-of-rain/ep01.mp4' },
-          { num: 2, title: 'Page 48', duration: 2160, pos: 0, file: 'demo/echoes-of-rain/ep02.mp4' },
-          { num: 3, title: 'Closing Bell', duration: 2220, pos: 0, file: 'demo/echoes-of-rain/ep03.mp4' }
+          { num: 1, title: { th: 'ม้านั่งใต้ร่ม', en: 'Umbrella Bench' }, duration: 2100, pos: 0, file: 'demo/echoes-of-rain/ep01.mp4' },
+          { num: 2, title: { th: 'หน้าที่ 48', en: 'Page 48' }, duration: 2160, pos: 0, file: 'demo/echoes-of-rain/ep02.mp4' },
+          { num: 3, title: { th: 'เสียงกระดิ่งปิดร้าน', en: 'Closing Bell' }, duration: 2220, pos: 0, file: 'demo/echoes-of-rain/ep03.mp4' }
         ]
       }
     ];
@@ -982,17 +1008,15 @@
       const h = Math.floor(s / 3600);
       const m = Math.floor((s % 3600) / 60);
       const r = s % 60;
-      const mm = String(m).padStart(h ? 2 : 2, '0');
+      const mm = String(m).padStart(2, '0');
       const rr = String(r).padStart(2, '0');
       return h ? `${h}:${mm}:${rr}` : `${mm}:${rr}`;
     }
 
     function titleStatus(item) {
       const eps = item.episodes;
-      const allDone = eps.every((e) => e.pos / e.duration >= 0.95);
-      if (allDone) return 'done';
-      const anyProgress = eps.some((e) => e.pos > 0);
-      return anyProgress ? 'watching' : 'new';
+      if (eps.every((e) => e.pos / e.duration >= 0.95)) return 'done';
+      return eps.some((e) => e.pos > 0) ? 'watching' : 'new';
     }
 
     function activeResumeEp(item) {
@@ -1036,7 +1060,7 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(showToast._tm);
-      showToast._tm = setTimeout(() => el.classList.remove('show'), 2400);
+      showToast._tm = setTimeout(() => el.classList.remove('show'), 2500);
     }
 
     function switchScreen(name) {
@@ -1047,18 +1071,19 @@
         b.classList.toggle('active', b.dataset.screen === name);
       });
       renderCurrent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function openTitle(id) {
-      state.selectedTitleId = id;
-      switchScreen('detail');
-    }
-
+    function openTitle(id) { state.selectedTitleId = id; switchScreen('detail'); }
     function openPlayer(titleId, epNum) {
       state.playingTitleId = titleId;
       state.playingEpNum = epNum;
       state.isPlaying = true;
       switchScreen('player');
+    }
+
+    function epBadge(item, epNum) {
+      return item.type === 'series' ? `${t('word_ep_label')} ${epNum}` : t('word_movie');
     }
 
     // ---- RENDER HOME ----
@@ -1071,14 +1096,14 @@
         : (heroEp.pos > 0 ? `${t('btn_continue_ep')} ${heroEp.num}` : t('btn_start_ep1'));
 
       const heroEl = document.getElementById('homeHero');
-      heroEl.style.background = `linear-gradient(95deg, rgba(8,10,15,0.96) 0%, rgba(15,20,32,0.85) 55%, ${heroItem.colorA} 100%)`;
+      heroEl.style.background = `linear-gradient(95deg, rgba(8,10,15,0.96) 0%, rgba(15,20,32,0.88) 56%, ${heroItem.colorA} 100%)`;
       heroEl.innerHTML = `
         <span class="pill">${heroItem.audio[state.lang]} · ${heroItem.year} · ★ ${heroItem.rating}</span>
         <h1>${heroItem.title}</h1>
         <p>${heroItem.synopsis[state.lang]}</p>
-        <div style="max-width:260px;margin-bottom:18px;">
+        <div style="max-width:280px;margin-bottom:20px;">
           <div class="progress-track"><div class="progress-fill" style="width:${heroPct}%"></div></div>
-          <div class="section-note" style="margin-top:4px;">EP ${heroEp.num} · ${fmtTime(heroEp.pos)} / ${fmtTime(heroEp.duration)}</div>
+          <div class="section-note" style="margin-top:6px;">${epBadge(heroItem, heroEp.num)} · ${fmtTime(heroEp.pos)} / ${fmtTime(heroEp.duration)}</div>
         </div>
         <div class="hero-actions">
           <button type="button" class="btn btn-primary" id="heroPlayBtn">${heroCta}</button>
@@ -1088,7 +1113,6 @@
       document.getElementById('heroPlayBtn').onclick = () => openPlayer(heroItem.id, heroEp.num);
       document.getElementById('heroDetailBtn').onclick = () => openTitle(heroItem.id);
 
-      // Continue Watching row
       const watching = TITLES.filter((x) => titleStatus(x) === 'watching');
       const cRow = document.getElementById('continueRow');
       cRow.innerHTML = '';
@@ -1100,10 +1124,10 @@
         card.className = 'continue-card';
         card.innerHTML = `
           <div class="continue-thumb" style="background:linear-gradient(135deg,${item.colorA},${item.colorB}55,#0a0d14);">
-            <span class="pill" style="font-size:12px;">${item.type === 'series' ? `EP ${ep.num}` : (state.lang === 'th' ? 'หนัง' : 'Movie')}</span>
-            <span style="font-size:13px;font-weight:700;color:#fff;">▶ ${pct}%</span>
+            <span class="pill" style="font-size:13px;">${epBadge(item, ep.num)}</span>
+            <span style="font-size:14px;font-weight:700;color:#fff;">▶ ${pct}%</span>
           </div>
-          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <div class="progress-track" style="border-radius:0;"><div class="progress-fill" style="width:${pct}%"></div></div>
           <div class="continue-body">
             <strong>${item.title}</strong>
             <span>${fmtTime(ep.pos)} / ${fmtTime(ep.duration)}</span>
@@ -1113,17 +1137,15 @@
         cRow.appendChild(card);
       });
 
-      // Filters
       document.getElementById('searchInput').placeholder = t('search_ph');
       const sf = document.getElementById('statusFilters');
-      const statuses = [
+      sf.innerHTML = '';
+      [
         ['all', t('st_all')],
         ['watching', t('st_watching')],
         ['done', t('st_done')],
         ['new', t('st_new')]
-      ];
-      sf.innerHTML = '';
-      statuses.forEach(([val, label]) => {
+      ].forEach(([val, label]) => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'chip-btn' + (state.statusFilter === val ? ' active' : '');
@@ -1133,16 +1155,14 @@
       });
 
       const catSel = document.getElementById('catSelect');
-      const cats = [
+      catSel.innerHTML = [
         ['all', t('cat_all')],
         ['mystery', t('cat_mystery')],
         ['family', t('cat_family')],
         ['scifi', t('cat_scifi')],
         ['doc', t('cat_doc')]
-      ];
-      catSel.innerHTML = cats.map(([v, l]) => `<option value="${v}" ${state.catFilter === v ? 'selected' : ''}>${l}</option>`).join('');
+      ].map(([v, l]) => `<option value="${v}" ${state.catFilter === v ? 'selected' : ''}>${l}</option>`).join('');
 
-      // Catalog Grid
       const q = state.search.trim().toLowerCase();
       const filtered = TITLES.filter((item) => {
         if (q && !item.title.toLowerCase().includes(q)) return false;
@@ -1152,6 +1172,7 @@
       });
       const grid = document.getElementById('homeCatalog');
       grid.innerHTML = '';
+      document.getElementById('emptyMsg').style.display = filtered.length ? 'none' : 'block';
       filtered.forEach((item, idx) => {
         const pct = titleProgressPct(item);
         const card = document.createElement('button');
@@ -1163,10 +1184,10 @@
             <span class="poster-badge">${item.audio[state.lang]}</span>
             <span class="poster-badge">★ ${item.rating}</span>
           </div>
-          ${pct > 0 ? `<div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>` : ''}
+          ${pct > 0 ? `<div class="progress-track" style="border-radius:0;"><div class="progress-fill" style="width:${pct}%"></div></div>` : ''}
           <div class="poster-info">
             <div class="poster-title">${item.title}</div>
-            <div class="poster-meta">${item.year} · ${item.type === 'series' ? `${item.episodes.length} EP` : (state.lang === 'th' ? 'ภาพยนตร์' : 'Movie')}</div>
+            <div class="poster-meta">${item.year} · ${item.type === 'series' ? `${item.episodes.length} ${t('word_eps')}` : t('word_movie')}</div>
           </div>
         `;
         card.onclick = () => openTitle(item.id);
@@ -1183,15 +1204,15 @@
         : (resumeEp.pos > 0 ? `${t('btn_continue_ep')} ${resumeEp.num}` : t('btn_start_ep1'));
 
       const hero = document.getElementById('detailHero');
-      hero.style.background = `linear-gradient(100deg, rgba(8,10,15,0.96) 0%, rgba(16,22,35,0.88) 55%, ${item.colorA} 100%)`;
+      hero.style.background = `linear-gradient(100deg, rgba(8,10,15,0.96) 0%, rgba(16,22,35,0.9) 56%, ${item.colorA} 100%)`;
       hero.innerHTML = `
         <span class="pill">${item.audio[state.lang]}</span>
-        <h1 style="font-size:clamp(1.8rem,3.4vw,2.5rem);margin-top:10px;">${item.title}</h1>
+        <h1 style="font-size:clamp(1.85rem,3.6vw,2.6rem);margin-top:12px;">${item.title}</h1>
         <div class="detail-meta">
           <span class="rating-star">★ ${item.rating}</span>
           <span>${item.year}</span>
           <span>·</span>
-          <span>${item.type === 'series' ? `${item.episodes.length} ${state.lang === 'th' ? 'ตอน' : 'Episodes'}` : (state.lang === 'th' ? 'ภาพยนตร์' : 'Feature')}</span>
+          <span>${item.type === 'series' ? `${item.episodes.length} ${t('word_eps')}` : t('word_movie')}</span>
         </div>
         <p class="detail-synopsis">${item.synopsis[state.lang]}</p>
         <div class="hero-actions">
@@ -1210,16 +1231,19 @@
       list.innerHTML = '';
       item.episodes.forEach((ep) => {
         const pct = Math.round((ep.pos / ep.duration) * 100);
+        const statusTxt = pct >= 95
+          ? `${t('word_finished')} (100%)`
+          : (pct > 0 ? `${fmtTime(ep.pos)} (${pct}%)` : t('word_not_started'));
         const card = document.createElement('button');
         card.type = 'button';
         card.className = 'ep-card' + (ep.num === resumeEp.num ? ' current' : '');
         card.innerHTML = `
           <div class="ep-top">
-            <strong>${item.type === 'series' ? `EP ${ep.num} · ${ep.title}` : ep.title}</strong>
+            <strong>${item.type === 'series' ? `${t('word_ep_label')} ${ep.num} · ${ep.title[state.lang]}` : ep.title[state.lang]}</strong>
             <span>${fmtTime(ep.duration)}</span>
           </div>
           <div class="progress-track" style="margin:8px 0 6px;"><div class="progress-fill" style="width:${pct}%"></div></div>
-          <span class="section-note">${pct > 0 ? `${fmtTime(ep.pos)} (${pct}%)` : (state.lang === 'th' ? 'ยังไม่เริ่มดู' : 'Not started')}</span>
+          <span class="section-note">${statusTxt}</span>
         `;
         card.onclick = () => openPlayer(item.id, ep.num);
         list.appendChild(card);
@@ -1231,30 +1255,28 @@
       const item = getTitle(state.playingTitleId);
       const ep = getEp(item, state.playingEpNum);
       const pct = Math.min(100, Math.max(0, (ep.pos / ep.duration) * 100));
+      const qualLabel = state.quality === 'Auto' ? t('word_auto') : state.quality;
 
       document.getElementById('playerTitle').textContent = item.title;
       document.getElementById('playerSub').textContent = item.type === 'series'
-        ? `EP ${ep.num} · ${ep.title}`
+        ? `${t('word_ep_label')} ${ep.num} · ${ep.title[state.lang]}`
         : item.audio[state.lang];
-      document.getElementById('playerQualityBadge').textContent = `HLS · ${state.quality} · ${state.speed}x`;
+      document.getElementById('playerQualityBadge').textContent = `HLS · ${qualLabel} · ${state.speed}x`;
       document.getElementById('orbA').style.background = item.colorB;
       document.getElementById('orbB').style.background = item.colorA;
       document.getElementById('playerStage').classList.toggle('player-paused', !state.isPlaying);
       document.getElementById('btnPlayPause').textContent = state.isPlaying ? '❚❚' : '▶';
       document.getElementById('scrubFill').style.width = `${pct}%`;
       document.getElementById('playerTime').textContent = `${fmtTime(ep.pos)} / ${fmtTime(ep.duration)}`;
+      document.getElementById('playerVisual').className = `player-visual ${state.aspect}`;
 
-      const vis = document.getElementById('playerVisual');
-      vis.className = `player-visual ${state.aspect}`;
-
-      // Episode drawer
       const epList = document.getElementById('playerEpList');
       epList.innerHTML = '';
       item.episodes.forEach((e) => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'ep-card' + (e.num === ep.num ? ' current' : '');
-        b.innerHTML = `<strong>${item.type === 'series' ? `EP ${e.num} · ${e.title}` : e.title}</strong><div class="section-note">${fmtTime(e.pos)} / ${fmtTime(e.duration)}</div>`;
+        b.innerHTML = `<strong>${item.type === 'series' ? `${t('word_ep_label')} ${e.num} · ${e.title[state.lang]}` : e.title[state.lang]}</strong><div class="section-note" style="margin-top:4px;">${fmtTime(e.pos)} / ${fmtTime(e.duration)}</div>`;
         b.onclick = () => {
           state.playingEpNum = e.num;
           renderPlayer();
@@ -1263,11 +1285,9 @@
         epList.appendChild(b);
       });
 
-      // Settings options
-      const speeds = [1, 1.25, 1.5, 2];
       const spEl = document.getElementById('speedOptions');
       spEl.innerHTML = '';
-      speeds.forEach((s) => {
+      [1, 1.25, 1.5, 2].forEach((s) => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'p-btn' + (state.speed === s ? ' active' : '');
@@ -1276,10 +1296,9 @@
         spEl.appendChild(b);
       });
 
-      const aspects = [['fit', t('asp_fit')], ['fill', t('asp_fill')], ['zoom', t('asp_zoom')]];
       const asEl = document.getElementById('aspectOptions');
       asEl.innerHTML = '';
-      aspects.forEach(([val, lbl]) => {
+      [['fit', t('asp_fit')], ['fill', t('asp_fill')], ['zoom', t('asp_zoom')]].forEach(([val, lbl]) => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'p-btn' + (state.aspect === val ? ' active' : '');
@@ -1288,14 +1307,13 @@
         asEl.appendChild(b);
       });
 
-      const quals = ['Auto', '1080p', '720p', '480p'];
       const qEl = document.getElementById('qualityOptions');
       qEl.innerHTML = '';
-      quals.forEach((q) => {
+      ['Auto', '1080p', '720p', '480p'].forEach((q) => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'p-btn' + (state.quality === q ? ' active' : '');
-        b.textContent = q;
+        b.textContent = q === 'Auto' ? t('word_auto') : q;
         b.onclick = () => { state.quality = q; renderPlayer(); };
         qEl.appendChild(b);
       });
@@ -1310,10 +1328,10 @@
         row.className = 'admin-row' + (state.adminTitleId === item.id ? ' selected' : '');
         row.innerHTML = `
           <div>
-            <strong>${item.title}</strong>
-            <div class="section-note">${item.year} · ${item.episodes.length} EP · ${item.audio[state.lang]}</div>
+            <strong style="font-size:16px;">${item.title}</strong>
+            <div class="section-note">${item.year} · ${item.episodes.length} ${t('word_eps')} · ${item.audio[state.lang]}</div>
           </div>
-          <span class="pill" style="font-size:12px;">${item.type}</span>
+          <span class="pill" style="font-size:13px;">${item.type === 'series' ? (state.lang === 'th' ? 'ซีรีส์' : 'Series') : t('word_movie')}</span>
         `;
         row.onclick = () => { state.adminTitleId = item.id; renderAdmin(); };
         list.appendChild(row);
@@ -1327,8 +1345,8 @@
       const body = document.getElementById('adminRightBody');
       if (state.adminTab === 'info') {
         body.innerHTML = `
-          <p style="font-size:15px;color:#cbd5e1;margin-bottom:14px;">${sel.synopsis[state.lang]}</p>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+          <p style="font-size:16px;color:#dbe2ee;margin-bottom:16px;">${sel.synopsis[state.lang]}</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;">
             <span class="pill">★ ${sel.rating}</span>
             <span class="pill">${sel.year}</span>
             <span class="pill">${sel.audio[state.lang]}</span>
@@ -1341,13 +1359,13 @@
         sel.episodes.forEach((ep) => {
           const row = document.createElement('div');
           row.className = 'admin-row';
-          row.style.marginBottom = '8px';
+          row.style.marginBottom = '10px';
           row.innerHTML = `
-            <div>
-              <strong>EP ${ep.num} · ${ep.title}</strong>
-              <div style="font-family:var(--mono);font-size:12px;color:var(--cyan);margin-top:2px;">${ep.file}</div>
+            <div style="min-width:0;flex:1;">
+              <strong style="font-size:16px;">${sel.type === 'series' ? `${t('word_ep_label')} ${ep.num} · ${ep.title[state.lang]}` : ep.title[state.lang]}</strong>
+              <div class="admin-file-path">${ep.file}</div>
             </div>
-            <button type="button" class="p-btn">${state.lang === 'th' ? 'เปลี่ยนไฟล์ B2' : 'Pick B2'}</button>
+            <button type="button" class="p-btn">${t('admin_pick_file')}</button>
           `;
           row.querySelector('button').onclick = (e) => {
             e.stopPropagation();
@@ -1391,11 +1409,12 @@
       frame.style.background = `radial-gradient(circle at 80% 25%, ${focused.colorB}44, transparent 48%), linear-gradient(135deg, ${focused.colorA}cc, #080a10 70%)`;
 
       document.getElementById('tvHeroContent').innerHTML = `
-        <span class="pill" style="font-size:12px;">${focused.audio[state.lang]} · ★ ${focused.rating}</span>
+        <span class="pill">${focused.audio[state.lang]} · ★ ${focused.rating}</span>
         <div class="tv-hero-title">${focused.title}</div>
         <div class="tv-hero-meta">${focused.synopsis[state.lang]}</div>
-        <span class="btn btn-primary btn-sm">${focused.type === 'series' ? `${t('btn_continue_ep')} ${ep.num}` : t('btn_play_movie')}</span>
+        <button type="button" class="btn btn-primary btn-sm" id="tvPlayBtn">${focused.type === 'series' ? `${t('btn_continue_ep')} ${ep.num}` : t('btn_play_movie')}</button>
       `;
+      document.getElementById('tvPlayBtn').onclick = () => openPlayer(focused.id, ep.num);
 
       const shelf = document.getElementById('tvShelf');
       shelf.innerHTML = '';
@@ -1428,12 +1447,17 @@
 
     function applyStaticText() {
       document.documentElement.lang = state.lang;
+      document.title = t('page_title');
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
         if (TXT[state.lang][key]) el.textContent = TXT[state.lang][key];
       });
-      document.getElementById('btnTh').classList.toggle('active', state.lang === 'th');
-      document.getElementById('btnEn').classList.toggle('active', state.lang === 'en');
+      const btnTh = document.getElementById('btnTh');
+      const btnEn = document.getElementById('btnEn');
+      btnTh.classList.toggle('active', state.lang === 'th');
+      btnEn.classList.toggle('active', state.lang === 'en');
+      btnTh.setAttribute('aria-pressed', state.lang === 'th' ? 'true' : 'false');
+      btnEn.setAttribute('aria-pressed', state.lang === 'en' ? 'true' : 'false');
     }
 
     function renderCurrent() {
@@ -1445,51 +1469,27 @@
       if (state.screen === 'tv') renderTv();
     }
 
-    // ---- EVENTS ----
-    document.querySelectorAll('.screen-tab').forEach((b) => {
-      b.onclick = () => switchScreen(b.dataset.screen);
-    });
-    document.getElementById('btnTh').onclick = () => {
-      state.lang = 'th';
-      try { localStorage.setItem('fmh_showcase_lang', 'th'); } catch (_) {}
-      renderCurrent();
-    };
-    document.getElementById('btnEn').onclick = () => {
-      state.lang = 'en';
-      try { localStorage.setItem('fmh_showcase_lang', 'en'); } catch (_) {}
-      renderCurrent();
-    };
+    document.querySelectorAll('.screen-tab').forEach((b) => { b.onclick = () => switchScreen(b.dataset.screen); });
+    document.getElementById('btnTh').onclick = () => { state.lang = 'th'; try { localStorage.setItem('fmh_showcase_lang', 'th'); } catch (_) {} renderCurrent(); };
+    document.getElementById('btnEn').onclick = () => { state.lang = 'en'; try { localStorage.setItem('fmh_showcase_lang', 'en'); } catch (_) {} renderCurrent(); };
 
-    document.getElementById('searchInput').addEventListener('input', (e) => {
-      state.search = e.target.value;
-      renderHome();
-    });
-    document.getElementById('catSelect').addEventListener('change', (e) => {
-      state.catFilter = e.target.value;
-      renderHome();
-    });
+    document.getElementById('searchInput').addEventListener('input', (e) => { state.search = e.target.value; renderHome(); });
+    document.getElementById('catSelect').addEventListener('change', (e) => { state.catFilter = e.target.value; renderHome(); });
 
-    // Player controls
-    document.getElementById('btnPlayPause').onclick = () => {
-      state.isPlaying = !state.isPlaying;
-      renderPlayer();
-    };
+    document.getElementById('btnPlayPause').onclick = () => { state.isPlaying = !state.isPlaying; renderPlayer(); };
     document.getElementById('btnSeekBack').onclick = () => {
       const ep = getEp(getTitle(state.playingTitleId), state.playingEpNum);
-      ep.pos = Math.max(0, ep.pos - 10);
-      renderPlayer();
+      ep.pos = Math.max(0, ep.pos - 10); renderPlayer();
     };
     document.getElementById('btnSeekFwd').onclick = () => {
       const ep = getEp(getTitle(state.playingTitleId), state.playingEpNum);
-      ep.pos = Math.min(ep.duration, ep.pos + 10);
-      renderPlayer();
+      ep.pos = Math.min(ep.duration, ep.pos + 10); renderPlayer();
     };
     document.getElementById('scrubWrap').addEventListener('click', (e) => {
       const rect = e.currentTarget.getBoundingClientRect();
       const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
       const ep = getEp(getTitle(state.playingTitleId), state.playingEpNum);
-      ep.pos = Math.floor(ep.duration * ratio);
-      renderPlayer();
+      ep.pos = Math.floor(ep.duration * ratio); renderPlayer();
     });
     document.getElementById('btnToggleEps').onclick = () => {
       document.getElementById('drawerSettings').classList.remove('open');
@@ -1500,15 +1500,11 @@
       document.getElementById('drawerSettings').classList.toggle('open');
     };
 
-    // Admin events
     document.getElementById('adminTabInfo').onclick = () => { state.adminTab = 'info'; renderAdmin(); };
     document.getElementById('adminTabEps').onclick = () => { state.adminTab = 'eps'; renderAdmin(); };
     document.getElementById('btnOpenB2').onclick = () => openB2Modal(state.adminTitleId, 1);
 
-    // Remote + Keyboard D-Pad
-    document.querySelectorAll('.r-btn').forEach((b) => {
-      b.onclick = () => moveTv(b.dataset.dir);
-    });
+    document.querySelectorAll('.r-btn').forEach((b) => { b.onclick = () => moveTv(b.dataset.dir); });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         document.getElementById('trailerModal').classList.remove('open');
@@ -1520,20 +1516,17 @@
       if (e.key === 'Enter') { e.preventDefault(); moveTv('ok'); }
     });
 
-    // Modals close
     document.getElementById('closeTrailer').onclick = () => document.getElementById('trailerModal').classList.remove('open');
     document.getElementById('closeB2').onclick = () => document.getElementById('b2Modal').classList.remove('open');
     document.getElementById('trailerModal').onclick = (e) => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('open'); };
     document.getElementById('b2Modal').onclick = (e) => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('open'); };
 
-    // Live player clock tick
     setInterval(() => {
       if (state.screen === 'player' && state.isPlaying) {
         const ep = getEp(getTitle(state.playingTitleId), state.playingEpNum);
         ep.pos = Math.min(ep.duration, ep.pos + state.speed);
         if (ep.pos >= ep.duration) state.isPlaying = false;
-        const pct = (ep.pos / ep.duration) * 100;
-        document.getElementById('scrubFill').style.width = `${pct}%`;
+        document.getElementById('scrubFill').style.width = `${(ep.pos / ep.duration) * 100}%`;
         document.getElementById('playerTime').textContent = `${fmtTime(ep.pos)} / ${fmtTime(ep.duration)}`;
       }
     }, 1000);
